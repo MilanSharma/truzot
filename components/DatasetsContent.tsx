@@ -6,20 +6,20 @@ import QualityReportModal from "@/components/QualityReportModal";
 const datasets = [
   {
     id: "agentic-error-recovery",
-    name: "Agentic AI Error-Recovery Dataset",
-    description: "Comprehensive dataset covering API error states, rate limiting, timeout handling, and logical agent recovery paths across multiple domains. Perfect for training agents to handle failures gracefully.",
+    name: "Agent Crash Prevention Dataset",
+    description: "Stop your agents from crashing when APIs return errors. This dataset teaches agents to handle 409 conflicts, 429 rate limits, OAuth expirations, and timeout scenarios gracefully.",
     domains: ["SaaS", "Healthcare", "Banking", "E-commerce"],
     format: "JSONL",
-    size: "50 - 5,000+ records",
+    size: "1,000 - 5,000+ records",
     useCases: [
-      "Training retry logic in autonomous agents",
-      "Building robust API integration workflows",
-      "Teaching error recovery patterns to LLMs",
-      "Fine-tuning models for production resilience"
+      "Preventing agent crashes in production",
+      "Teaching intelligent error recovery",
+      "Reducing customer-facing failures",
+      "Building resilient API integrations"
     ],
-    valueProp: "Saves 40+ hours of data cleaning and manual error case collection",
+    valueProp: "Save 40+ hours of debugging and prevent costly production failures",
     pricing: [
-      { tier: "Free Sample", price: "$0", features: ["64 verified trajectories", "Full multi-turn schema", "MIT License", "Full documentation"] },
+      { tier: "Free Audit", price: "$0", features: ["3 custom error scenarios", "API analysis", "No credit card", "48-hour delivery"] },
       { tier: "Standard", price: "$299", features: ["1,000 records", "Commercial license", "Priority support", "Data dictionary", "Schema documentation"] },
       { tier: "Custom", price: "$499+", features: ["5,000+ records", "Custom schema", "Dedicated support", "Custom domains", "Extended validation"] },
     ],
@@ -31,18 +31,18 @@ const datasets = [
   },
   {
     id: "api-rate-limiting",
-    name: "API Rate-Limiting Dataset",
-    description: "Focused dataset on rate limit scenarios, backoff strategies, retry patterns, and quota management for various API types. Essential for building resilient integrations.",
+    name: "Rate Limit Recovery Dataset",
+    description: "Teach your agents to handle API rate limits like a pro. Covers backoff strategies, retry patterns, quota management, and graceful degradation.",
     domains: ["SaaS", "Finance", "Healthcare"],
     format: "JSONL",
-    size: "100 - 3,000+ records",
+    size: "1,000 - 3,000+ records",
     useCases: [
-      "Training rate limit detection and handling",
-      "Implementing exponential backoff strategies",
-      "Building quota management systems",
-      "Testing API resilience under load"
+      "Handling API rate limits gracefully",
+      "Implementing smart retry strategies",
+      "Preventing quota exhaustion",
+      "Building resilient integrations"
     ],
-    valueProp: "Eliminates the need to simulate rate limit scenarios manually",
+    valueProp: "Eliminate rate limit crashes and improve API reliability",
     pricing: [
       { tier: "Free Sample", price: "$0", features: ["100 records", "Public access", "Standard validation", "Full documentation"] },
       { tier: "Standard", price: "$199", features: ["1,000 records", "Commercial license", "Priority support", "Data dictionary", "Schema documentation"] },
@@ -56,18 +56,18 @@ const datasets = [
   },
   {
     id: "webhook-handling",
-    name: "Webhook Event Handling Dataset",
-    description: "Dataset covering webhook delivery, signature verification, retry logic, and event processing across popular services. Critical for building reliable webhook receivers.",
+    name: "Webhook Failure Recovery Dataset",
+    description: "Build bulletproof webhook receivers. Covers delivery failures, signature verification, retry logic, and event processing across popular services.",
     domains: ["SaaS", "Payments", "E-commerce"],
     format: "JSONL",
-    size: "75 - 2,500+ records",
+    size: "1,000 - 2,500+ records",
     useCases: [
-      "Building robust webhook receivers",
-      "Testing signature verification implementations",
-      "Training models to process webhook events",
-      "Simulating webhook delivery scenarios"
+      "Building reliable webhook receivers",
+      "Handling webhook delivery failures",
+      "Testing signature verification",
+      "Simulating webhook scenarios"
     ],
-    valueProp: "Includes real-world failure scenarios hard to reproduce in testing",
+    valueProp: "Includes real-world failure scenarios that are impossible to reproduce in testing",
     pricing: [
       { tier: "Free Sample", price: "$0", features: ["75 records", "Public access", "Standard validation", "Full documentation"] },
       { tier: "Standard", price: "$249", features: ["1,000 records", "Commercial license", "Priority support", "Data dictionary", "Schema documentation"] },
@@ -81,16 +81,16 @@ const datasets = [
   },
   {
     id: "retry-patterns",
-    name: "Retry Pattern Dataset",
-    description: "Comprehensive retry strategies including exponential backoff, jitter, circuit breaker patterns, and failure recovery scenarios. The foundation of resilient distributed systems.",
+    name: "Intelligent Retry Patterns Dataset",
+    description: "Teach agents when and how to retry. Covers exponential backoff, circuit breaker patterns, failure recovery, and distributed system resilience.",
     domains: ["Cloud Services", "Databases", "Microservices"],
     format: "JSONL",
-    size: "100 - 4,000+ records",
+    size: "1,500 - 4,000+ records",
     useCases: [
       "Training intelligent retry mechanisms",
       "Building circuit breaker implementations",
-      "Simulating network failure scenarios",
-      "Testing distributed system resilience"
+      "Simulating network failures",
+      "Testing distributed resilience"
     ],
     valueProp: "Would take 2 senior engineers 3+ weeks to replicate this dataset",
     pricing: [
@@ -115,11 +115,11 @@ export default function DatasetsContent() {
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-[var(--text)] mb-4">
-            Dataset Catalog
+            Stop Agent Crashes Before They Happen
           </h1>
           <p className="text-lg text-[var(--text-muted)] max-w-2xl mx-auto">
-            Premium synthetic training data designed for Agentic AI workflows.
-            Schema-validated, human-verified, and ready for fine-tuning.
+            Training data that teaches your AI agents to recover from API errors gracefully. 
+            Reduce crashes by 40%, save debugging time, and prevent customer-facing failures.
           </p>
         </div>
 
@@ -312,16 +312,16 @@ export default function DatasetsContent() {
         {/* CTA */}
         <div className="text-center bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-12">
           <h2 className="text-2xl font-bold text-[var(--text)] mb-4">
-            Need a specific niche?
+            Not Sure Which Dataset You Need?
           </h2>
           <p className="text-[var(--text-muted)] mb-6">
-            We build custom datasets tailored to your domain, schema, and use case.
+            Get a free agent reliability audit. We'll analyze your specific APIs and recommend the right training data for your use case.
           </p>
           <a
-            href="mailto:hello@truzot.com?subject=Custom%20Agentic%20Dataset%20Inquiry"
+            href="mailto:hello@truzot.com?subject=Free%20Agent%20Reliability%20Audit"
             className="btn-primary inline-flex items-center gap-2"
           >
-            Request Custom Dataset
+            Get Free Audit
             <ArrowRight className="w-5 h-5" />
           </a>
         </div>

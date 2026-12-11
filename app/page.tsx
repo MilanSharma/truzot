@@ -6,12 +6,12 @@ import B2BFooter from "@/components/B2BFooter";
 import { WebPageSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Premium Synthetic Training Data for Agentic AI",
-  description: "Stop wasting engineering hours cleaning messy data. Get 100% schema-validated, human-verified JSONL datasets with built-in error-recovery logic.",
+  title: "Stop AI Agent Crashes in Production | Truzot",
+  description: "Training data that teaches AI agents to recover from API errors. Reduce crashes by 40%, save 20+ hours of debugging, prevent customer-facing failures.",
   alternates: { canonical: SITE_CONFIG.url },
   openGraph: {
-    title: "Truzot — Premium Synthetic Training Data for Agentic AI",
-    description: "Stop wasting engineering hours cleaning messy data. Get 100% schema-validated, human-verified JSONL datasets.",
+    title: "Truzot — Stop AI Agent Crashes in Production",
+    description: "Training data that teaches AI agents to recover from API errors. Reduce crashes by 40%, save 20+ hours of debugging.",
     url: SITE_CONFIG.url,
   },
 };

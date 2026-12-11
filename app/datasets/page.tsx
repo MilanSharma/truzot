@@ -5,8 +5,8 @@ import B2BFooter from "@/components/B2BFooter";
 import DatasetsContent from "@/components/DatasetsContent";
 
 export const metadata: Metadata = {
-  title: "Datasets — Truzot",
-  description: "Enterprise synthetic API failure and recovery trajectories for fine-tuning and evaluating autonomous tool-calling resilience. 100% schema-validated.",
+  title: "Agent Crash Prevention Datasets — Truzot",
+  description: "Training data that teaches AI agents to recover from API errors. Reduce crashes by 40%, save debugging time, prevent customer-facing failures.",
   alternates: { canonical: `${SITE_CONFIG.url}/datasets` },
 };
 

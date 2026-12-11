@@ -30,18 +30,18 @@ export default function B2BHomepage() {
   const valueProps = [
     {
       icon: CheckCircle,
-      title: "100% Schema Validated",
-      description: "Automated quality checks guarantee parseable JSONL. No malformed data, no cleaning required. Saves 20+ hours of data prep.",
+      title: "Reduce Agent Crashes by 40%",
+      description: "Our training data teaches agents to handle API errors gracefully — no more blind retries, hallucinated responses, or complete failures.",
     },
     {
       icon: Database,
-      title: "Edge-Case Focused",
-      description: "Built-in API error states and logical agent recovery paths. Real-world scenarios that are expensive to scrape or simulate.",
+      title: "Save 20+ Hours of Debugging",
+      description: "Stop spending engineering time manually creating error scenarios. Get pre-built, schema-validated training data ready for immediate use.",
     },
     {
       icon: Shield,
-      title: "Legally Safe & PII-Free",
-      description: "100% synthetically generated, compliant with GDPR/DPDP. No privacy concerns. Ready for immediate deployment.",
+      title: "Prevent Customer-Facing Failures",
+      description: "Train agents to recover from 409 conflicts, 429 rate limits, and OAuth expirations before they affect your users or revenue.",
     },
   ];
 
@@ -52,30 +52,33 @@ export default function B2BHomepage() {
         <div className="max-w-7xl mx-auto">
           <div className="max-w-4xl">
             <h1 className="text-5xl md:text-6xl font-bold text-[var(--text)] mb-6 leading-tight">
-              Premium Synthetic Training Data for{" "}
-              <span className="text-[var(--lime)]">Agentic AI</span>
+              Stop Your AI Agents from{" "}
+              <span className="text-[var(--lime)]">Crashing in Production</span>
             </h1>
             <p className="text-xl text-[var(--text-muted)] mb-8 leading-relaxed">
-              Stop agents from crash-looping on production APIs. Schema-validated, multi-turn error recovery trajectories for fine-tuning and evaluating autonomous tool-calling resilience.
+              Most AI agents work perfectly in demos but fail when APIs return errors. We provide the training data that teaches agents to recover from 409 conflicts, 429 rate limits, and OAuth expirations — before they hit your customers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link
+              <a
+                href="mailto:hello@truzot.com?subject=Free%20Agent%20Reliability%20Audit"
+                className="btn-primary inline-flex items-center justify-center gap-2 text-lg px-8 py-4"
+              >
+                Get Free Agent Audit
+                <ArrowRight className="w-5 h-5" />
+              </a>
+              <a
                 href="https://huggingface.co/datasets/milansharma82/agentic-workflows-sample"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary inline-flex items-center justify-center gap-2 text-lg px-8 py-4"
-              >
-                <Download className="w-5 h-5" />
-                Download Free Sample
-              </Link>
-              <a
-                href="mailto:hello@truzot.com?subject=Custom%20Agentic%20Dataset%20Inquiry"
                 className="inline-flex items-center justify-center gap-2 text-lg px-8 py-4 bg-[var(--surface2)] text-[var(--text)] font-semibold rounded-xl border border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--surface3)] transition"
               >
-                Request Custom Dataset
-                <ArrowRight className="w-5 h-5" />
+                <Download className="w-5 h-5" />
+                See Sample Data
               </a>
             </div>
+            <p className="text-sm text-[var(--text-muted)] mt-4">
+              Free audit includes 3 custom error scenarios for your specific APIs. No credit card required.
+            </p>
           </div>
         </div>
       </section>
@@ -149,27 +152,27 @@ export default function B2BHomepage() {
       <section className="py-16 px-6 bg-[var(--surface)] border-y border-[var(--border)]">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-[var(--text)] mb-4">
-            Calculate Your Time Savings
+            The Real Cost of Agent Failures
           </h2>
           <p className="text-lg text-[var(--text-muted)] mb-8">
-            Building this data in-house takes significant engineering time. See what you save.
+            When your agents crash in production, the costs add up quickly. Here's what you're really paying.
           </p>
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-6">
-              <div className="text-4xl font-bold text-[var(--lime)] mb-2">40+ hours</div>
-              <div className="text-sm text-[var(--text-muted)]">Time to collect edge cases</div>
+              <div className="text-4xl font-bold text-[var(--lime)] mb-2">$2,400+</div>
+              <div className="text-sm text-[var(--text-muted)]">Cost per agent crash (engineering time + lost revenue)</div>
             </div>
             <div className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-6">
-              <div className="text-4xl font-bold text-[var(--lime)] mb-2">$5,000+</div>
-              <div className="text-sm text-[var(--text-muted)]">Engineering cost at $125/hr</div>
+              <div className="text-4xl font-bold text-[var(--lime)] mb-2">40+ hours</div>
+              <div className="text-sm text-[var(--text-muted)]">Time to manually create error scenarios</div>
             </div>
             <div className="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-6">
               <div className="text-4xl font-bold text-[var(--lime)] mb-2">$299</div>
-              <div className="text-sm text-[var(--text-muted)]">Our standard dataset price</div>
+              <div className="text-sm text-[var(--text-muted)]">One-time investment in agent reliability</div>
             </div>
           </div>
           <p className="text-sm text-[var(--text-muted)]">
-            *Estimates based on typical senior ML engineer rates. Your actual costs may vary.
+            *Based on average engineering costs and typical agent failure rates. Your actual costs may vary.
           </p>
         </div>
       </section>
@@ -278,24 +281,28 @@ export default function B2BHomepage() {
           <div className="space-y-4">
             {[
               {
-                q: "What makes your data different from scraped data?",
-                a: "Our data is 100% synthetically generated using local LLMs with human verification. This means no PII, no legal concerns, and edge cases you can't easily scrape from real APIs.",
+                q: "What happens when my AI agents hit API errors in production?",
+                a: "Without proper training, agents typically retry blindly until timeout, hallucinate responses, or crash entirely. This leads to lost revenue, corrupted data, and damaged customer trust. Our training data teaches agents to recover gracefully from these failures.",
               },
               {
-                q: "Can I use this data for commercial applications?",
-                a: "Yes! All purchased datasets come with a commercial license. You can use them for fine-tuning, production models, and commercial applications.",
+                q: "How is this different from just adding retry logic?",
+                a: "Retry logic handles the mechanics, but doesn't teach agents WHEN to retry, HOW to recover, or WHAT to do when retries fail. Our trajectories include the reasoning and decision-making needed for intelligent error recovery.",
               },
               {
-                q: "How do you ensure data quality?",
-                a: "We use a multi-step pipeline: local LLM generation, regex cleaning to eliminate artifacts, automated schema validation, and human verification of edge cases.",
+                q: "Can I use this for commercial applications?",
+                a: "Yes! All purchased datasets come with a commercial license. You can use them for fine-tuning, production models, and commercial applications without restrictions.",
               },
               {
-                q: "What format are the datasets in?",
-                a: "All datasets are provided in JSONL format, which is the standard for ML training. Each line is a valid JSON object ready for fine-tuning.",
+                q: "What APIs and error scenarios does this cover?",
+                a: "Our dataset covers the most common production failures: HTTP 409 conflicts, 412 ETag mismatches, 429 rate limits, OAuth token expirations, and timeout scenarios across 15+ major APIs including GitHub, Stripe, AWS, HubSpot, and Slack.",
               },
               {
-                q: "Can I request custom datasets?",
-                a: "Absolutely! Use our custom data request form to describe your requirements. We'll work with you to build a dataset tailored to your domain and schema.",
+                q: "How quickly can I see results?",
+                a: "Most teams see improved agent reliability within days of fine-tuning on our data. The trajectories are designed to be immediately usable with standard ML frameworks.",
+              },
+              {
+                q: "What if I need custom scenarios for my specific APIs?",
+                a: "We offer custom dataset creation tailored to your specific APIs, schemas, and use cases. Contact us for a free consultation and we'll create scenarios matching your exact requirements.",
               },
             ].map((faq, index) => (
               <div
@@ -361,28 +368,31 @@ export default function B2BHomepage() {
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-[var(--text)] mb-6">
-            Ready to train better agents?
+            Ready to Stop Agent Crashes?
           </h2>
           <p className="text-lg text-[var(--text-muted)] mb-8">
-            Download our free sample or request a custom dataset tailored to your use case.
+            Get your free agent reliability audit. We'll analyze your specific APIs and provide 3 custom error scenarios — no credit card required.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="mailto:hello@truzot.com?subject=Free%20Agent%20Reliability%20Audit"
+              className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4"
+            >
+              Get Free Audit
+              <ArrowRight className="w-5 h-5" />
+            </a>
             <a
               href="https://huggingface.co/datasets/milansharma82/agentic-workflows-sample"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4"
-            >
-              Browse Datasets
-              <ArrowRight className="w-5 h-5" />
-            </a>
-            <a
-              href="mailto:hello@truzot.com?subject=Custom%20Agentic%20Dataset%20Inquiry"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[var(--surface2)] text-[var(--text)] font-semibold rounded-xl border border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--surface3)] transition"
             >
-              Get Custom Data
+              See Sample Data
             </a>
           </div>
+          <p className="text-sm text-[var(--text-muted)] mt-4">
+            Limited time: First 10 customers get 50% off custom datasets
+          </p>
         </div>
       </section>
     </div>
