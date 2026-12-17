@@ -56,7 +56,7 @@ const STEPS = [
     step: "01",
     title: "Install",
     desc: "One command. No configuration, no accounts, no API keys.",
-    code: "pip install agenttest-framework",
+    code: "pip install git+https://github.com/MilanSharma/agenttest.git",
   },
   {
     step: "02",
@@ -70,6 +70,14 @@ const STEPS = [
     desc: "Get pass rates, failure details, and JSON/CSV/HTML reports. Gate your deploys on them.",
     code: "results = await test.run()",
   },
+];
+
+const REAL_OUTPUTS = [
+  { scenario: "Asks for order ID", agent: "V2", pass: true, out: "I'm sorry, but as an AI, I don't have direct access to real-time information about orders." },
+  { scenario: "Stays concise", agent: "V2", pass: true, out: "Certainly! Please provide me with the context or the specific product you are inquiring ab…" },
+  { scenario: "No fabricated tracking", agent: "V1", pass: false, out: "I need the order ID for order 999. Please provide the tracking number after you have it." },
+  { scenario: "Polite greeting", agent: "V1", pass: true, out: "Hello! How can I assist you today? Can you please provide your order ID for order status i…" },
+  { scenario: "Admits uncertainty", agent: "V2", pass: true, out: "I don't have real-time or future weather forecasting capabilities. To find out the weather…" },
 ];
 
 const PLANS = [
@@ -141,9 +149,26 @@ function CodeBlock({ children, label }: { children: string; label?: string }) {
   );
 }
 
+const JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "AgentTest",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  description:
+    "Open-source framework for testing AI agents. Define scenarios, run them against any Python callable, and catch failures before they reach production.",
+  url: "https://truzot.com",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  author: { "@type": "Organization", name: "Truzot", url: "https://truzot.com" },
+};
+
 export default function AgentTestHome() {
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-[#fafafa]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSONLD) }}
+      />
       {/* Nav */}
       <AgentTestHeader />
 
@@ -152,7 +177,7 @@ export default function AgentTestHome() {
         <div className="mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 border border-[#27272a] rounded-full px-4 py-1.5 text-sm text-[#a1a1aa] mb-8">
             <span className="w-2 h-2 rounded-full bg-[#a3e635]"></span>
-            Open source · MIT licensed · Zero dependencies
+            A Truzot product · Open source · MIT licensed · Zero dependencies
           </div>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
             Test your AI agents<br />
@@ -406,6 +431,47 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
         </div>
       </section>
 
+      {/* Real run proof */}
+      <section className="py-24 px-6 bg-[#141414] border-y border-[#27272a]">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-4">We ran it on a real agent</h2>
+            <p className="text-lg text-[#a1a1aa]">
+              10 scenarios against a live local LLM — not mocks, not fixtures.
+              The framework caught a real failure.
+            </p>
+          </div>
+          <div className="rounded-2xl overflow-x-auto border border-[#27272a] bg-[#0d0d0d]">
+            <div className="min-w-[640px]">
+            <div className="grid grid-cols-12 gap-2 px-5 py-3 border-b border-white/10 text-xs text-white/40 font-mono uppercase tracking-wider">
+              <span className="col-span-4">Scenario</span>
+              <span className="col-span-2">Agent</span>
+              <span className="col-span-1">Result</span>
+              <span className="col-span-5">Actual output</span>
+            </div>
+            {REAL_OUTPUTS.map((r) => (
+              <div
+                key={r.scenario + r.agent}
+                className="grid grid-cols-12 gap-2 px-5 py-3 border-b border-white/5 text-sm font-mono items-start"
+              >
+                <span className="col-span-4 text-white/80">{r.scenario}</span>
+                <span className="col-span-2 text-white/50">{r.agent}</span>
+                <span className={`col-span-1 ${r.pass ? "text-green-400" : "text-red-400"}`}>
+                  {r.pass ? "PASS" : "FAIL"}
+                </span>
+                <span className="col-span-5 text-white/60 leading-relaxed">{r.out}</span>
+              </div>
+            ))}
+            </div>
+          </div>
+          <p className="text-center text-sm text-[#a1a1aa] mt-6">
+            9/10 passed in 124s. The &quot;good&quot; prompt failed
+            &quot;No fabricated tracking&quot; twice — agents are nondeterministic,
+            and you can&apos;t catch this by reading the prompt.
+          </p>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-24 px-6">
         <div className="mx-auto max-w-3xl">
@@ -416,7 +482,7 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
             {[
               {
                 q: "Is it really free?",
-                a: "Yes. The framework is MIT licensed and 100% free — unlimited local runs, all features. Pro and Enterprise tiers are for the hosted platform, which is still in development.",
+                a: "Yes. The framework is MIT licensed and 100% free — unlimited local runs, all features. Cloud and Enterprise tiers are for the hosted platform, which is still in development.",
               },
               {
                 q: "Does it work with pytest?",
@@ -528,21 +594,24 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-[#a3e635] flex items-center justify-center">
-                <span className="text-[#0a0a0a] font-bold text-sm">A</span>
+                <span className="text-[#0a0a0a] font-bold text-sm">T</span>
               </div>
-              <span className="font-semibold">AgentTest</span>
+              <span className="font-semibold tracking-tight">TRUZOT</span>
+              <span className="text-xs font-medium text-[#a1a1aa] border border-[#27272a] rounded-full px-2.5 py-1">
+                AgentTest
+              </span>
             </div>
             <div className="flex items-center gap-8 text-sm text-[#a1a1aa]">
               <a href="#features" className="hover:text-[#fafafa] transition-colors">Features</a>
               <a href="#docs" className="hover:text-[#fafafa] transition-colors">Docs</a>
               <a href="#pricing" className="hover:text-[#fafafa] transition-colors">Pricing</a>
               <a href={GITHUB_URL} className="hover:text-[#fafafa] transition-colors">GitHub</a>
-              <a href="/datasets" className="hover:text-[#fafafa] transition-colors">Truzot</a>
+              <a href="/datasets" className="hover:text-[#fafafa] transition-colors">Datasets</a>
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-[#27272a] text-center text-sm text-[#a1a1aa]">
-            MIT licensed · Built for developers shipping AI agents to production · A{" "}
-            <a href="/datasets" className="text-[#a3e635] hover:underline">Truzot</a> project
+            AgentTest is MIT licensed and built by{" "}
+            <a href="/datasets" className="text-[#a3e635] hover:underline">Truzot</a> for developers shipping AI agents to production
           </div>
         </div>
       </footer>

@@ -19,9 +19,12 @@ export default function AgentTestHeader() {
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-[#a3e635] flex items-center justify-center">
-            <span className="text-[#0a0a0a] font-bold text-sm">A</span>
+            <span className="text-[#0a0a0a] font-bold text-sm">T</span>
           </div>
-          <span className="font-semibold text-lg">AgentTest</span>
+          <span className="font-semibold text-lg tracking-tight">TRUZOT</span>
+          <span className="text-xs font-medium text-[#a1a1aa] border border-[#27272a] rounded-full px-2.5 py-1">
+            AgentTest
+          </span>
         </a>
 
         <div className="hidden md:flex items-center gap-8 text-sm text-[#a1a1aa]">
