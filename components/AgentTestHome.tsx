@@ -1,6 +1,6 @@
 import AgentTestHeader from "@/components/AgentTestHeader";
 
-const GITHUB_URL = "https://github.com/MilanSharma/agenttest";
+const GITHUB_URL = "https://github.com/truzot/agenttest";
 const PYPI_NAME = "truzot-agenttest";
 
 const FEATURES = [

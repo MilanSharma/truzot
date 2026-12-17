@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-const GITHUB_URL = "https://github.com/MilanSharma/agenttest";
+const GITHUB_URL = "https://github.com/truzot/agenttest";
 const SITE_URL = "https://agenttest-website.vercel.app";
 
 const FEATURES = [

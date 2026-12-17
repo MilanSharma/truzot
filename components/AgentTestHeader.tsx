@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const GITHUB_URL = "https://github.com/MilanSharma/agenttest";
+const GITHUB_URL = "https://github.com/truzot/agenttest";
 
 const LINKS = [
   { label: "Features", href: "#features" },
