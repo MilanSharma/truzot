@@ -164,7 +164,7 @@ const JSONLD = {
 
 export default function AgentTestHome() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-[#fafafa]">
+    <main id="main-content" className="min-h-screen bg-[#0a0a0a] text-[#fafafa]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSONLD) }}
