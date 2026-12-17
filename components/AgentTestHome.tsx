@@ -356,7 +356,7 @@ async def my_agent(text):
     return f"hello {text}"
 
 agents = {"MyAgent": my_agent}`}</CodeBlock>
-              <CodeBlock label="terminal">{`agenttest run --file my_tests.py --output results.json --format html`}</CodeBlock>
+              <CodeBlock label="terminal">{`agenttest run --file my_tests.py --format html`}</CodeBlock>
             </div>
 
             <div>
