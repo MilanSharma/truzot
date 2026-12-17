@@ -503,6 +503,19 @@ test.add_scenario(
             difference was the system prompt. That&apos;s the failure AgentTest exists to catch —
             and exactly the kind of failure-recovery behavior Truzot&apos;s training datasets fix.
           </p>
+          <p className="text-center text-sm text-[#a1a1aa] mt-3">
+            See also{' '}
+            <a
+              href={`${GITHUB_URL}/blob/main/examples/api_failure_eval.py`}
+              className="text-[#a3e635] hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              examples/api_failure_eval.py
+            </a>
+            {' '}— simulated API failures (429s, 500s, malformed JSON) where an untrained agent
+            scores 0/4 and a trained one scores 4/4.
+          </p>
         </div>
       </section>
 
@@ -520,7 +533,7 @@ test.add_scenario(
               },
               {
                 q: "How does Cloud run my agents?",
-                a: "It doesn't — your agents always run in your own CI or infrastructure. AgentTest produces JUnit XML/JSON reports; Cloud ingests them and adds PR diff comments, drift alerts, and dashboards. No arbitrary code ever touches our servers.",
+                a: "It doesn't — your agents always run in your own CI or infrastructure. AgentTest produces JUnit XML/JSON reports; Cloud ingests them and adds PR diff comments, drift alerts, and dashboards. Nightly drift checks are just a scheduled GitHub Action in your repo uploading results — we never hold your secrets or run your code.",
               },
               {
                 q: "Does it work with pytest?",
