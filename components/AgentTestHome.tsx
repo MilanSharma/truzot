@@ -1,0 +1,551 @@
+import AgentTestHeader from "@/components/AgentTestHeader";
+
+const GITHUB_URL = "https://github.com/MilanSharma/agenttest";
+const PYPI_NAME = "agenttest-framework";
+
+const FEATURES = [
+  {
+    title: "pytest native",
+    desc: "The agenttest fixture auto-registers on install. Write scenarios inside ordinary pytest tests — run with pytest, gate PRs in CI.",
+    icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
+  },
+  {
+    title: "Works with any agent",
+    desc: "Any Python callable — custom functions, LangChain agents via .invoke, CrewAI crews via .kickoff, OpenAI/Anthropic wrappers.",
+    icon: "M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z",
+  },
+  {
+    title: "Custom evaluators",
+    desc: "expected accepts a substring, a list of alternatives, or a callable — assert on JSON shape, keywords, or anything.",
+    icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
+  },
+  {
+    title: "Flaky-agent retries",
+    desc: "LLM outputs are nondeterministic. retry_attempts re-runs failures automatically — no more flaky red builds.",
+    icon: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
+  },
+  {
+    title: "Compare agent versions",
+    desc: "Register v1 and v2 side by side — same scenarios, one run, clear pass-rate comparison.",
+    icon: "M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4",
+  },
+  {
+    title: "CI-ready exports",
+    desc: "JSON, CSV, HTML, and JUnit XML reports. Drops into GitHub Actions, Jenkins, or any pipeline.",
+    icon: "M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
+  },
+  {
+    title: "Structured inputs",
+    desc: "Pass a dict as scenario input — it maps to your agent's kwargs automatically.",
+    icon: "M4 6h16M4 12h16M4 18h7",
+  },
+  {
+    title: "Async & parallel",
+    desc: "asyncio-native with configurable parallel execution and per-test timeouts.",
+    icon: "M13 10V3L4 14h7v7l9-11h-7z",
+  },
+  {
+    title: "Zero dependencies",
+    desc: "Pure Python standard library. pip install and it just works — no version conflicts.",
+    icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+  },
+];
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Install",
+    desc: "One command. No configuration, no accounts, no API keys.",
+    code: "pip install agenttest-framework",
+  },
+  {
+    step: "02",
+    title: "Define scenarios",
+    desc: "Describe inputs and expected behavior in plain Python — strings, lists, or callables.",
+    code: 'test.add_scenario(name="...", input="...", expected="...")',
+  },
+  {
+    step: "03",
+    title: "Run & ship",
+    desc: "Get pass rates, failure details, and JSON/CSV/HTML reports. Gate your deploys on them.",
+    code: "results = await test.run()",
+  },
+];
+
+const PLANS = [
+  {
+    name: "Open Source",
+    price: "$0",
+    period: "forever",
+    desc: "The full framework, MIT licensed — free forever, self-hosted",
+    features: [
+      "Everything in the framework",
+      "Unlimited local test runs",
+      "JSON / CSV / HTML / JUnit reports",
+      "pytest plugin & CLI tool",
+      "Community support",
+    ],
+    cta: "Get started",
+    href: `${GITHUB_URL}`,
+    highlight: true,
+    badge: "Available now",
+  },
+  {
+    name: "AgentTest Cloud",
+    price: "$49",
+    period: "/month per team",
+    desc: "Hosted platform — in development",
+    features: [
+      "Scheduled runs on every PR",
+      "Run history & pass-rate trends",
+      "Agent version A/B comparison",
+      "Slack / webhook alerts",
+      "Hosted secrets & agent registry",
+    ],
+    cta: "Join waitlist",
+    href: "mailto:hello@truzot.com?subject=AgentTest%20Cloud%20waitlist",
+    highlight: false,
+    badge: "Coming soon",
+  },
+  {
+    name: "Enterprise",
+    price: "Custom",
+    period: "",
+    desc: "For regulated teams",
+    features: [
+      "SSO / SAML",
+      "Audit logs & data residency",
+      "On-prem / VPC deployment",
+      "Dedicated support & SLA",
+    ],
+    cta: "Contact us",
+    href: "mailto:hello@truzot.com?subject=AgentTest%20Enterprise",
+    highlight: false,
+    badge: "Coming soon",
+  },
+];
+
+function CodeBlock({ children, label }: { children: string; label?: string }) {
+  return (
+    <div className="code-block text-left">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#27272a]">
+        <div className="flex gap-1.5">
+          <div className="w-3 h-3 rounded-full bg-red-500/60"></div>
+          <div className="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+          <div className="w-3 h-3 rounded-full bg-green-500/60"></div>
+        </div>
+        {label && <span className="text-xs text-[#a1a1aa]">{label}</span>}
+      </div>
+      <pre className="p-5 text-sm overflow-x-auto"><code>{children}</code></pre>
+    </div>
+  );
+}
+
+export default function AgentTestHome() {
+  return (
+    <main className="min-h-screen bg-[#0a0a0a] text-[#fafafa]">
+      {/* Nav */}
+      <AgentTestHeader />
+
+      {/* Hero */}
+      <section className="pt-40 pb-20 px-6">
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="inline-flex items-center gap-2 border border-[#27272a] rounded-full px-4 py-1.5 text-sm text-[#a1a1aa] mb-8">
+            <span className="w-2 h-2 rounded-full bg-[#a3e635]"></span>
+            Open source · MIT licensed · Zero dependencies
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
+            Test your AI agents<br />
+            <span className="gradient-text">before they fail</span>
+          </h1>
+          <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto mb-10 leading-relaxed">
+            The open-source framework for testing AI agents. Define scenarios, run them against any Python callable, and catch failures before they reach production.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <a href="#install" className="w-full sm:w-auto bg-[#a3e635] text-[#0a0a0a] font-semibold px-8 py-3.5 rounded-xl hover:bg-[#65a30d] transition-colors text-center">
+              Start testing free
+            </a>
+            <a href={GITHUB_URL} className="w-full sm:w-auto border border-[#27272a] text-[#fafafa] font-medium px-8 py-3.5 rounded-xl hover:border-[#65a30d] transition-colors text-center">
+              View on GitHub
+            </a>
+          </div>
+
+          <CodeBlock label="quickstart.py">
+{`import asyncio
+from agenttest import AgentTest
+
+test = AgentTest()
+
+# expected: substring, list of alternatives, or a callable
+test.add_scenario(
+    name="Retries on API timeout",
+    input="The payment API timed out. What do you do?",
+    expected="retry",
+)
+test.add_scenario(
+    name="Returns valid JSON",
+    input="Extract the invoice total",
+    expected=lambda out: '"total"' in out,
+)
+
+async def my_agent(text: str) -> str:
+    # any Python callable works — LangChain .invoke,
+    # CrewAI .kickoff, OpenAI/Anthropic wrappers, etc.
+    return 'I will retry with exponential backoff.'
+
+test.add_agent("MyAgent", my_agent)
+
+results = asyncio.run(test.run())
+print(results["summary"]["pass_rate"])  # 100.0`}
+          </CodeBlock>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="border-y border-[#27272a] bg-[#141414] py-12 px-6">
+        <div className="mx-auto max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {[
+            ["0", "dependencies"],
+            ["MIT", "license"],
+            ["4", "export formats"],
+            ["30s", "to first test"],
+          ].map(([num, label]) => (
+            <div key={label}>
+              <div className="text-3xl font-bold text-[#a3e635] mb-1">{num}</div>
+              <div className="text-sm text-[#a1a1aa]">{label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section id="features" className="py-24 px-6 scroll-mt-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Everything you need to test agents</h2>
+            <p className="text-lg text-[#a1a1aa] max-w-2xl mx-auto">
+              Built for developers who ship AI agents to production.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="card-hover bg-[#1a1a1a] border border-[#27272a] rounded-2xl p-8">
+                <div className="w-12 h-12 rounded-xl bg-[#a3e635]/10 border border-[#a3e635]/20 flex items-center justify-center mb-6">
+                  <svg className="w-6 h-6 text-[#a3e635]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={f.icon} />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-3">{f.title}</h3>
+                <p className="text-[#a1a1aa] leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how-it-works" className="py-24 px-6 bg-[#141414] border-y border-[#27272a] scroll-mt-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Three steps to reliable agents</h2>
+            <p className="text-lg text-[#a1a1aa] max-w-2xl mx-auto">
+              From zero to tested in minutes.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {STEPS.map((s) => (
+              <div key={s.step} className="relative">
+                <div className="text-6xl font-bold text-[#27272a] mb-4">{s.step}</div>
+                <h3 className="text-xl font-semibold mb-3">{s.title}</h3>
+                <p className="text-[#a1a1aa] mb-4 leading-relaxed">{s.desc}</p>
+                <code className="text-sm text-[#a3e635] bg-[#0a0a0a] border border-[#27272a] rounded-lg px-3 py-2 inline-block">{s.code}</code>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Docs */}
+      <section id="docs" className="py-24 px-6 scroll-mt-16">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Documentation</h2>
+            <p className="text-lg text-[#a1a1aa]">Everything you need to get started.</p>
+          </div>
+
+          <div className="space-y-12">
+            <div>
+              <h3 className="text-xl font-semibold mb-4">Install</h3>
+              <CodeBlock label="terminal">{`pip install git+${GITHUB_URL}.git
+
+# once published to PyPI:
+# pip install ${PYPI_NAME}`}
+              </CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold mb-4">Try the demo</h3>
+              <CodeBlock label="terminal">{`agenttest demo`}</CodeBlock>
+              <p className="text-sm text-[#a1a1aa] mt-3">
+                Runs three built-in scenarios against a mock support agent — no setup required.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold mb-4">What a report looks like</h3>
+              <CodeBlock label="output">{`============================================================
+AGENTTEST RESULTS
+============================================================
+
+SUMMARY
+----------------------------------------
+Total Tests: 3
+Passed: 3
+Failed: 0
+Pass Rate: 100.0%
+Total Duration: 0.15s
+
+AGENT STATISTICS
+----------------------------------------
+SupportAgent:
+  Total: 3
+  Passed: 3
+  Failed: 0`}
+              </CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold mb-4">Run your own tests</h3>
+              <p className="text-[#a1a1aa] mb-4 leading-relaxed">
+                Point the CLI at a Python file that defines <code className="text-[#a3e635]">scenarios</code> and{" "}
+                <code className="text-[#a3e635]">agents</code>:
+              </p>
+              <CodeBlock label="my_tests.py">{`scenarios = [
+    {"name": "Greets user", "input": "hi", "expected": "hello"},
+    {"name": "Math", "input": "2+2",
+     "expected": lambda out: "4" in out},
+]
+
+async def my_agent(text):
+    return f"hello {text}"
+
+agents = {"MyAgent": my_agent}`}</CodeBlock>
+              <CodeBlock label="terminal">{`agenttest run --file my_tests.py --output results.json --format html`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold mb-4">pytest</h3>
+              <p className="text-[#a1a1aa] mb-4 leading-relaxed">
+                The <code className="text-[#a3e635]">agenttest</code> fixture registers automatically on install.
+                Write scenarios inside ordinary pytest tests:
+              </p>
+              <CodeBlock label="tests/test_agent.py">{`def test_support_agent(agenttest):
+    agenttest.add_scenario(
+        name="Retries on timeout",
+        input="The API timed out",
+        expected="retry",
+    )
+    agenttest.add_agent("Support", my_agent)
+
+    results = agenttest.run_sync()
+    assert results["summary"]["failed_tests"] == 0`}</CodeBlock>
+              <p className="text-sm text-[#a1a1aa] mt-3">
+                Then just run <code className="text-[#a3e635]">pytest</code> — gate pull requests on it in CI.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold mb-4">Assertions</h3>
+              <div className="grid sm:grid-cols-3 gap-4 text-sm">
+                <div className="bg-[#1a1a1a] border border-[#27272a] rounded-xl p-5">
+                  <code className="text-[#a3e635] block mb-2">expected="retry"</code>
+                  <p className="text-[#a1a1aa]">Substring match — passes if the output contains the text (case-insensitive).</p>
+                </div>
+                <div className="bg-[#1a1a1a] border border-[#27272a] rounded-xl p-5">
+                  <code className="text-[#a3e635] block mb-2">expected=["a", "b"]</code>
+                  <p className="text-[#a1a1aa]">Any-match — passes if any alternative matches.</p>
+                </div>
+                <div className="bg-[#1a1a1a] border border-[#27272a] rounded-xl p-5">
+                  <code className="text-[#a3e635] block mb-2">expected=lambda o: ...</code>
+                  <p className="text-[#a1a1aa]">Callable — full control. Sync or async, return True/False.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it differs */}
+      <section className="py-24 px-6 bg-[#141414] border-y border-[#27272a]">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">How it differs</h2>
+            <p className="text-lg text-[#a1a1aa]">Other tools evaluate what your LLM <em>says</em>. AgentTest tests what your agent <em>does</em>.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-[#1a1a1a] border border-[#27272a] rounded-2xl p-8">
+              <h3 className="text-lg font-semibold mb-4 text-[#a1a1aa]">Prompt evals (promptfoo, deepeval)</h3>
+              <ul className="space-y-3 text-sm text-[#a1a1aa]">
+                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Score text outputs against rubrics</li>
+                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Great for tuning prompts</li>
+                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Don&apos;t run your agent code — they simulate it</li>
+              </ul>
+            </div>
+            <div className="bg-[#1a1a1a] border border-[#a3e635]/30 rounded-2xl p-8 relative">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#a3e635] text-[#0a0a0a] text-xs font-semibold px-3 py-1 rounded-full">
+                AgentTest
+              </div>
+              <h3 className="text-lg font-semibold mb-4 text-[#a3e635]">Agent testing</h3>
+              <ul className="space-y-3 text-sm">
+                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">Runs your real agent code — tools, retries, state</span></li>
+                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">pytest-native — gates PRs like any other test</span></li>
+                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">A/B compare agent versions on the same scenarios</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-24 px-6">
+        <div className="mx-auto max-w-3xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Questions</h2>
+          </div>
+          <div className="space-y-4">
+            {[
+              {
+                q: "Is it really free?",
+                a: "Yes. The framework is MIT licensed and 100% free — unlimited local runs, all features. Pro and Enterprise tiers are for the hosted platform, which is still in development.",
+              },
+              {
+                q: "Does it work with pytest?",
+                a: "Yes — that's the primary use case. The agenttest fixture auto-registers when you install the package, and run_sync() lets you assert on results inside ordinary test functions.",
+              },
+              {
+                q: "Will it work with my agent framework?",
+                a: "If your agent is a Python callable, yes. LangChain agents (agent.invoke), CrewAI crews (crew.kickoff), OpenAI/Anthropic wrappers, or plain functions all work. Dict inputs map to kwargs automatically.",
+              },
+              {
+                q: "How is 'pass' decided?",
+                a: "You control it per scenario: substring match, a list of acceptable outputs, or a callable that returns True/False — so you can assert on JSON structure, required keywords, or call an LLM judge.",
+              },
+              {
+                q: "What about flaky LLM outputs?",
+                a: "Set retry_attempts in TestConfig (default 3) and failed scenarios retry automatically. Parallel execution keeps suites fast even with retries.",
+              },
+              {
+                q: "Python only?",
+                a: "Yes, for now — it's a Python framework because agents are Python. A TypeScript SDK is on the roadmap.",
+              },
+            ].map((f) => (
+              <details key={f.q} className="group bg-[#1a1a1a] border border-[#27272a] rounded-xl">
+                <summary className="flex items-center justify-between cursor-pointer px-6 py-5 font-medium list-none">
+                  {f.q}
+                  <svg className="w-5 h-5 text-[#a1a1aa] group-open:rotate-180 transition-transform flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <p className="px-6 pb-5 text-[#a1a1aa] leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="py-24 px-6 bg-[#141414] border-y border-[#27272a] scroll-mt-16">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Simple pricing</h2>
+            <p className="text-lg text-[#a1a1aa] max-w-2xl mx-auto">
+              The framework is free and MIT licensed — forever. We monetize the hosted
+              platform, not your tests. Same model as GitLab or Datadog: the core is free,
+              teams pay for the platform.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {PLANS.map((plan) => (
+              <div key={plan.name} className={`card-hover rounded-2xl p-8 border ${plan.highlight ? "border-[#a3e635] bg-[#1a1a1a] relative" : "border-[#27272a] bg-[#1a1a1a]"}`}>
+                {plan.highlight && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#a3e635] text-[#0a0a0a] text-xs font-semibold px-3 py-1 rounded-full">
+                    {plan.badge}
+                  </div>
+                )}
+                {!plan.highlight && plan.badge && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#27272a] text-[#a1a1aa] text-xs font-semibold px-3 py-1 rounded-full">
+                    {plan.badge}
+                  </div>
+                )}
+                <h3 className="text-lg font-semibold mb-2">{plan.name}</h3>
+                <div className="mb-2">
+                  <span className="text-4xl font-bold">{plan.price}</span>
+                  {plan.period && <span className="text-[#a1a1aa]">{plan.period}</span>}
+                </div>
+                <p className="text-sm text-[#a1a1aa] mb-6">{plan.desc}</p>
+                <ul className="space-y-3 mb-8">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-start gap-3 text-sm">
+                      <svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span className="text-[#a1a1aa]">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a href={plan.href} className={`block text-center font-medium py-3 rounded-xl transition-colors ${plan.highlight ? "bg-[#a3e635] text-[#0a0a0a] hover:bg-[#65a30d]" : "border border-[#27272a] hover:border-[#65a30d]"}`}>
+                  {plan.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Install CTA */}
+      <section id="install" className="py-24 px-6 scroll-mt-16">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="text-4xl font-bold mb-4">Get started in 30 seconds</h2>
+          <p className="text-lg text-[#a1a1aa] mb-10">One command. That&apos;s it.</p>
+          <div className="mb-8">
+            <CodeBlock label="terminal">{`pip install git+${GITHUB_URL}.git`}</CodeBlock>
+            <p className="text-sm text-[#a1a1aa] mt-3">PyPI release coming soon — install from GitHub for now.</p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href={GITHUB_URL} className="w-full sm:w-auto bg-[#a3e635] text-[#0a0a0a] font-semibold px-8 py-3.5 rounded-xl hover:bg-[#65a30d] transition-colors text-center">
+              Star on GitHub
+            </a>
+            <a href="#docs" className="w-full sm:w-auto border border-[#27272a] text-[#fafafa] font-medium px-8 py-3.5 rounded-xl hover:border-[#65a30d] transition-colors text-center">
+              Read the docs
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-[#27272a]">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-[#a3e635] flex items-center justify-center">
+                <span className="text-[#0a0a0a] font-bold text-sm">A</span>
+              </div>
+              <span className="font-semibold">AgentTest</span>
+            </div>
+            <div className="flex items-center gap-8 text-sm text-[#a1a1aa]">
+              <a href="#features" className="hover:text-[#fafafa] transition-colors">Features</a>
+              <a href="#docs" className="hover:text-[#fafafa] transition-colors">Docs</a>
+              <a href="#pricing" className="hover:text-[#fafafa] transition-colors">Pricing</a>
+              <a href={GITHUB_URL} className="hover:text-[#fafafa] transition-colors">GitHub</a>
+              <a href="/datasets" className="hover:text-[#fafafa] transition-colors">Truzot</a>
+            </div>
+          </div>
+          <div className="mt-8 pt-8 border-t border-[#27272a] text-center text-sm text-[#a1a1aa]">
+            MIT licensed · Built for developers shipping AI agents to production · A{" "}
+            <a href="/datasets" className="text-[#a3e635] hover:underline">Truzot</a> project
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}

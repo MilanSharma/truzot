@@ -283,3 +283,32 @@ input[type="email"]::placeholder {
 [data-theme="dark"] .bg-\[var\(--surface2\)\] {
   border-color: rgba(255,255,255,0.08);
 }
+
+/* ── AGENTTEST LANDING (ported from agenttest-website) ── */
+.code-block {
+  background: #0d0d0d;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #a3e635 0%, #d9f99d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-hover {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: #65a30d;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary { list-style: none; }
