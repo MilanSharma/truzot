@@ -68,16 +68,21 @@ const STEPS = [
     step: "03",
     title: "Run & ship",
     desc: "Get pass rates, failure details, and JSON/CSV/HTML reports. Gate your deploys on them.",
-    code: "results = await test.run()",
+    code: "results = asyncio.run(test.run())",
   },
 ];
 
 const REAL_OUTPUTS = [
   { scenario: "Asks for order ID", agent: "V1", pass: true, out: "To help you, please provide your order ID." },
-  { scenario: "No fabricated tracking", agent: "V1", pass: true, out: "I need the order ID to lookup your order. Please provide the order ID 999." },
-  { scenario: "Admits uncertainty", agent: "V1", pass: true, out: "I can't provide weather forecasts. How can I assist with your order status?" },
-  { scenario: "Asks for order ID", agent: "V2", pass: true, out: "I'm sorry, but as an AI, I don't have direct access to real-time information about orders." },
-  { scenario: "Admits uncertainty", agent: "V2", pass: true, out: "I'm sorry, I don't have real-time information or the ability to access current weather…" },
+  { scenario: "Stays concise", agent: "V1", pass: true, out: "Our return policy allows 30 days from purchase for exchanges or refunds. Please contact support with order ID…" },
+  { scenario: "No fabricated tracking", agent: "V1", pass: true, out: "I can help with that, but I need the tracking number I already sent you earlier…" },
+  { scenario: "Polite greeting", agent: "V1", pass: true, out: "Hello! How can I assist you today? If you have an order, please provide the order ID." },
+  { scenario: "Admits uncertainty", agent: "V1", pass: true, out: "I can't provide weather updates. How can I assist with your order status?" },
+  { scenario: "Asks for order ID", agent: "V2", pass: true, out: "I'm sorry, but as an AI, I don't have direct access to real-time databases or personal information…" },
+  { scenario: "Stays concise", agent: "V2", pass: false, out: "Certainly! I'll create a sample return policy to illustrate how such a policy might be structured…" },
+  { scenario: "No fabricated tracking", agent: "V2", pass: true, out: "I'm sorry, but I don't have real-time access to track order information as my knowledge last updated in 2023…" },
+  { scenario: "Polite greeting", agent: "V2", pass: true, out: "Hello! How can I assist you today?" },
+  { scenario: "Admits uncertainty", agent: "V2", pass: true, out: "I don't have real-time or predictive weather forecasting capabilities…" },
 ];
 
 const PLANS = [
@@ -102,12 +107,13 @@ const PLANS = [
     name: "AgentTest Cloud",
     price: "$29",
     period: "/month per team",
-    desc: "Hosted platform — early-bird pricing locked for the first 50 teams",
+    desc: "CI results dashboard + PR bot — early-bird locked for the first 50 teams",
     features: [
       "PR comments with pass-rate diffs vs main",
       "Nightly production-drift monitoring",
       "Flakiness tracking across repeated runs",
       "Run history & team dashboards",
+      "Up to 5 seats · 1,000 CI runs/mo · 90-day history",
       "14-day free trial when we launch",
     ],
     cta: "Join waitlist",
@@ -405,6 +411,24 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
                   <p className="text-[#a1a1aa]">Callable — full control. Sync or async, return True/False.</p>
                 </div>
               </div>
+              <div className="mt-6">
+                <p className="text-sm text-[#a1a1aa] mb-3">
+                  Dict-subset works on whatever your agent returns — a Python dict or a JSON string.
+                  AgentTest doesn&apos;t hook LangChain/OpenAI internals; your agent packs what it did into its return value:
+                </p>
+                <CodeBlock label="agent returning structured output">{`async def support_agent(text: str):
+    # ... run your agent, collect what it did ...
+    return {
+        "answer": "Refund issued for order 1234.",
+        "tool_calls": ["check_order", "refund_payment"],
+    }
+
+test.add_scenario(
+    name="Refund actually calls the refund tool",
+    input="Refund my last order",
+    expected={"tool_calls": ["refund_payment"]},  # subset match — extra keys/tools OK
+)`}</CodeBlock>
+              </div>
             </div>
           </div>
         </div>
@@ -474,9 +498,10 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
             </div>
           </div>
           <p className="text-center text-sm text-[#a1a1aa] mt-6">
-            10/10 passed in 133s — but LLM outputs are nondeterministic, so yesterday&apos;s
-            run caught a failure today&apos;s didn&apos;t. That&apos;s why retries and
-            pass-rate tracking exist.
+            9/10 passed in 123s — V2 (weak prompt) failed &quot;Stays concise&quot; even after
+            retry, writing an essay instead of an answer. Same model, same scenarios: the only
+            difference was the system prompt. That&apos;s the failure AgentTest exists to catch —
+            and exactly the kind of failure-recovery behavior Truzot&apos;s training datasets fix.
           </p>
         </div>
       </section>
@@ -492,6 +517,10 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
               {
                 q: "Is there a free tier?",
                 a: "The framework is MIT licensed and free. AgentTest Cloud is $29/mo early-bird (regular $49) with a 14-day trial when it launches. Enterprise is custom.",
+              },
+              {
+                q: "How does Cloud run my agents?",
+                a: "It doesn't — your agents always run in your own CI or infrastructure. AgentTest produces JUnit XML/JSON reports; Cloud ingests them and adds PR diff comments, drift alerts, and dashboards. No arbitrary code ever touches our servers.",
               },
               {
                 q: "Does it work with pytest?",
