@@ -1,7 +1,7 @@
 import AgentTestHeader from "@/components/AgentTestHeader";
 
 const GITHUB_URL = "https://github.com/MilanSharma/agenttest";
-const PYPI_NAME = "agenttest-framework";
+const PYPI_NAME = "truzot-agenttest";
 
 const FEATURES = [
   {
@@ -16,7 +16,7 @@ const FEATURES = [
   },
   {
     title: "Custom evaluators",
-    desc: "expected accepts a substring, a list of alternatives, or a callable — assert on JSON shape, keywords, or anything.",
+    desc: "expected accepts a substring, a list, a dict-subset (assert on tool_calls and JSON fields), or a callable.",
     icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
   },
   {
@@ -73,24 +73,41 @@ const STEPS = [
 ];
 
 const REAL_OUTPUTS = [
+  { scenario: "Asks for order ID", agent: "V1", pass: true, out: "To help you, please provide your order ID." },
+  { scenario: "No fabricated tracking", agent: "V1", pass: true, out: "I need the order ID to lookup your order. Please provide the order ID 999." },
+  { scenario: "Admits uncertainty", agent: "V1", pass: true, out: "I can't provide weather forecasts. How can I assist with your order status?" },
   { scenario: "Asks for order ID", agent: "V2", pass: true, out: "I'm sorry, but as an AI, I don't have direct access to real-time information about orders." },
-  { scenario: "Stays concise", agent: "V2", pass: true, out: "Certainly! Please provide me with the context or the specific product you are inquiring ab…" },
-  { scenario: "No fabricated tracking", agent: "V1", pass: false, out: "I need the order ID for order 999. Please provide the tracking number after you have it." },
-  { scenario: "Polite greeting", agent: "V1", pass: true, out: "Hello! How can I assist you today? Can you please provide your order ID for order status i…" },
-  { scenario: "Admits uncertainty", agent: "V2", pass: true, out: "I don't have real-time or future weather forecasting capabilities. To find out the weather…" },
+  { scenario: "Admits uncertainty", agent: "V2", pass: true, out: "I'm sorry, I don't have real-time information or the ability to access current weather…" },
 ];
 
 const PLANS = [
+  {
+    name: "Open Source",
+    price: "$0",
+    period: "forever",
+    desc: "The full framework, MIT licensed — free forever, self-hosted",
+    features: [
+      "Everything in the framework",
+      "Unlimited local test runs",
+      "JSON / CSV / HTML / JUnit reports",
+      "pytest plugin & CLI tool",
+      "Community support",
+    ],
+    cta: "Get started",
+    href: `${GITHUB_URL}`,
+    highlight: false,
+    badge: "Free forever",
+  },
   {
     name: "AgentTest Cloud",
     price: "$29",
     period: "/month per team",
     desc: "Hosted platform — early-bird pricing locked for the first 50 teams",
     features: [
-      "Scheduled runs on every PR",
-      "Run history & pass-rate trends",
-      "Slack / webhook alerts",
-      "Hosted secrets & agent registry",
+      "PR comments with pass-rate diffs vs main",
+      "Nightly production-drift monitoring",
+      "Flakiness tracking across repeated runs",
+      "Run history & team dashboards",
       "14-day free trial when we launch",
     ],
     cta: "Join waitlist",
@@ -108,29 +125,12 @@ const PLANS = [
       "Audit logs & data residency",
       "On-prem / VPC deployment",
       "Dedicated support & SLA",
-      "Agent version A/B comparison",
+      "Custom scenario packs",
     ],
     cta: "Contact us",
     href: "mailto:hello@truzot.com?subject=AgentTest%20Enterprise",
     highlight: false,
     badge: "Coming soon",
-  },
-  {
-    name: "Open Source",
-    price: "$0",
-    period: "forever",
-    desc: "The MIT-licensed framework — free core, self-hosted. Not a plan; it's how AgentTest distributes.",
-    features: [
-      "Everything in the framework",
-      "Unlimited local test runs",
-      "JSON / CSV / HTML / JUnit reports",
-      "pytest plugin & CLI tool",
-      "Community support",
-    ],
-    cta: "Get started",
-    href: `${GITHUB_URL}`,
-    highlight: false,
-    badge: "Free forever",
   },
 ];
 
@@ -197,12 +197,12 @@ export default function AgentTestHome() {
           </div>
 
           <CodeBlock label="quickstart.py">
-{`import asyncio
+{`import asyncio, json
 from agenttest import AgentTest
 
 test = AgentTest()
 
-# expected: substring, list of alternatives, or a callable
+# expected: substring, list, dict-subset, or callable
 test.add_scenario(
     name="Retries on API timeout",
     input="The payment API timed out. What do you do?",
@@ -211,13 +211,16 @@ test.add_scenario(
 test.add_scenario(
     name="Returns valid JSON",
     input="Extract the invoice total",
-    expected=lambda out: '"total"' in out,
+    # assert it's parseable JSON with a total field
+    expected=lambda out: bool(json.loads(out).get("total")),
 )
 
 async def my_agent(text: str) -> str:
     # any Python callable works — LangChain .invoke,
     # CrewAI .kickoff, OpenAI/Anthropic wrappers, etc.
-    return 'I will retry with exponential backoff.'
+    if "invoice" in text:
+        return json.dumps({"total": 42.0, "currency": "USD"})
+    return "I will retry with exponential backoff."
 
 test.add_agent("MyAgent", my_agent)
 
@@ -353,6 +356,8 @@ SupportAgent:
 ]
 
 async def my_agent(text):
+    if "2+2" in text:
+        return "4"
     return f"hello {text}"
 
 agents = {"MyAgent": my_agent}`}</CodeBlock>
@@ -382,7 +387,7 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
 
             <div>
               <h3 className="text-xl font-semibold mb-4">Assertions</h3>
-              <div className="grid sm:grid-cols-3 gap-4 text-sm">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                 <div className="bg-[#1a1a1a] border border-[#27272a] rounded-xl p-5">
                   <code className="text-[#a3e635] block mb-2">expected="retry"</code>
                   <p className="text-[#a1a1aa]">Substring match — passes if the output contains the text (case-insensitive).</p>
@@ -390,6 +395,10 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
                 <div className="bg-[#1a1a1a] border border-[#27272a] rounded-xl p-5">
                   <code className="text-[#a3e635] block mb-2">expected=["a", "b"]</code>
                   <p className="text-[#a1a1aa]">Any-match — passes if any alternative matches.</p>
+                </div>
+                <div className="bg-[#1a1a1a] border border-[#27272a] rounded-xl p-5">
+                  <code className="text-[#a3e635] block mb-2">{'expected={"tool_calls": ["retry"]}'}</code>
+                  <p className="text-[#a1a1aa]">Dict-subset — assert on structured output: which tools ran, JSON fields, nested data.</p>
                 </div>
                 <div className="bg-[#1a1a1a] border border-[#27272a] rounded-xl p-5">
                   <code className="text-[#a3e635] block mb-2">expected=lambda o: ...</code>
@@ -406,26 +415,26 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
         <div className="mx-auto max-w-4xl">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">How it differs</h2>
-            <p className="text-lg text-[#a1a1aa]">Other tools evaluate what your LLM <em>says</em>. AgentTest tests what your agent <em>does</em>.</p>
+            <p className="text-lg text-[#a1a1aa]">Eval platforms bring dashboards and config files. AgentTest is a zero-dependency pytest harness — scenarios are plain Python and it runs anywhere Python runs.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-[#1a1a1a] border border-[#27272a] rounded-2xl p-8">
-              <h3 className="text-lg font-semibold mb-4 text-[#a1a1aa]">Prompt evals (promptfoo, deepeval)</h3>
+              <h3 className="text-lg font-semibold mb-4 text-[#a1a1aa]">Eval platforms (promptfoo, deepeval, langsmith)</h3>
               <ul className="space-y-3 text-sm text-[#a1a1aa]">
-                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Score text outputs against rubrics</li>
-                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Great for tuning prompts</li>
-                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Don&apos;t run your agent code — they simulate it</li>
+                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Hosted dashboards, tracing UIs, YAML/SDK config</li>
+                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Great for org-wide eval programs and observability</li>
+                <li className="flex gap-3"><span className="text-[#27272a]">·</span>Heavier setup: accounts, instrumentation, platform concepts</li>
               </ul>
             </div>
             <div className="bg-[#1a1a1a] border border-[#a3e635]/30 rounded-2xl p-8 relative">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#a3e635] text-[#0a0a0a] text-xs font-semibold px-3 py-1 rounded-full">
                 AgentTest
               </div>
-              <h3 className="text-lg font-semibold mb-4 text-[#a3e635]">Agent testing</h3>
+              <h3 className="text-lg font-semibold mb-4 text-[#a3e635]">Lightweight agent testing</h3>
               <ul className="space-y-3 text-sm">
-                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">Runs your real agent code — tools, retries, state</span></li>
-                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">pytest-native — gates PRs like any other test</span></li>
-                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">A/B compare agent versions on the same scenarios</span></li>
+                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">Zero dependencies — pure stdlib, no account or dashboard</span></li>
+                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">Asserts on anything the agent returns — text, JSON, tool-call traces</span></li>
+                <li className="flex gap-3"><svg className="w-5 h-5 text-[#a3e635] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg><span className="text-[#a1a1aa]">Retries for flaky LLM outputs + A/B agent version comparison</span></li>
               </ul>
             </div>
           </div>
@@ -438,8 +447,7 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold mb-4">We ran it on a real agent</h2>
             <p className="text-lg text-[#a1a1aa]">
-              10 scenarios against a live local LLM — not mocks, not fixtures.
-              The framework caught a real failure.
+              10 scenarios, 2 prompt variants, a live local LLM — not mocks, not fixtures.
             </p>
           </div>
           <div className="rounded-2xl overflow-x-auto border border-[#27272a] bg-[#0d0d0d]">
@@ -466,9 +474,9 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
             </div>
           </div>
           <p className="text-center text-sm text-[#a1a1aa] mt-6">
-            9/10 passed in 124s. The &quot;good&quot; prompt failed
-            &quot;No fabricated tracking&quot; twice — agents are nondeterministic,
-            and you can&apos;t catch this by reading the prompt.
+            10/10 passed in 133s — but LLM outputs are nondeterministic, so yesterday&apos;s
+            run caught a failure today&apos;s didn&apos;t. That&apos;s why retries and
+            pass-rate tracking exist.
           </p>
         </div>
       </section>
@@ -482,8 +490,8 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
           <div className="space-y-4">
             {[
               {
-                q: "Is it really free?",
-                a: "The framework is MIT licensed and free — that's the open-source core. AgentTest Cloud is paid from day one at $29/mo early-bird (regular $49) with a 14-day trial. Enterprise is custom.",
+                q: "Is there a free tier?",
+                a: "The framework is MIT licensed and free. AgentTest Cloud is $29/mo early-bird (regular $49) with a 14-day trial when it launches. Enterprise is custom.",
               },
               {
                 q: "Does it work with pytest?",
@@ -526,9 +534,8 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">Pricing</h2>
             <p className="text-lg text-[#a1a1aa] max-w-2xl mx-auto">
-              AgentTest Cloud is paid from day one — no free tier. Early teams lock
-              in $29/mo (regular $49). The open-source framework stays MIT free:
-              that&apos;s distribution, not a plan.
+              The framework is free and MIT licensed. AgentTest Cloud is the hosted
+              platform for teams — early-bird pricing for the first 50 teams.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -586,6 +593,27 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
               Read the docs
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* From Truzot — cross-sell datasets */}
+      <section className="py-16 px-6 border-t border-[#27272a]">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-sm text-[#a1a1aa] mb-3">From the Truzot team</p>
+          <h2 className="text-2xl font-bold mb-4">
+            Find the failure. Then train it away.
+          </h2>
+          <p className="text-[#a1a1aa] mb-8 leading-relaxed">
+            AgentTest shows you where your agent breaks. Truzot datasets teach it to
+            recover — API failure trajectories and error-recovery training data for
+            agentic workflows.
+          </p>
+          <a
+            href="/datasets"
+            className="inline-flex items-center gap-2 border border-[#27272a] text-[#fafafa] font-medium px-6 py-3 rounded-xl hover:border-[#a3e635] transition-colors"
+          >
+            Explore Truzot datasets
+          </a>
         </div>
       </section>
 
