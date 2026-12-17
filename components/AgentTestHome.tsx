@@ -56,7 +56,7 @@ const STEPS = [
     step: "01",
     title: "Install",
     desc: "One command. No configuration, no accounts, no API keys.",
-    code: "pip install git+https://github.com/MilanSharma/agenttest.git",
+    code: "pip install truzot-agenttest",
   },
   {
     step: "02",
@@ -311,10 +311,10 @@ print(results["summary"]["pass_rate"])  # 100.0`}
           <div className="space-y-12">
             <div>
               <h3 className="text-xl font-semibold mb-4">Install</h3>
-              <CodeBlock label="terminal">{`pip install git+${GITHUB_URL}.git
+              <CodeBlock label="terminal">{`pip install ${PYPI_NAME}
 
-# once published to PyPI:
-# pip install ${PYPI_NAME}`}
+# or straight from source:
+# pip install git+${GITHUB_URL}.git`}
               </CodeBlock>
             </div>
 
@@ -624,8 +624,8 @@ test.add_scenario(
           <h2 className="text-4xl font-bold mb-4">Get started in 30 seconds</h2>
           <p className="text-lg text-[#a1a1aa] mb-10">One command. That&apos;s it.</p>
           <div className="mb-8">
-            <CodeBlock label="terminal">{`pip install git+${GITHUB_URL}.git`}</CodeBlock>
-            <p className="text-sm text-[#a1a1aa] mt-3">PyPI release coming soon — install from GitHub for now.</p>
+            <CodeBlock label="terminal">{`pip install ${PYPI_NAME}`}</CodeBlock>
+            <p className="text-sm text-[#a1a1aa] mt-3">On PyPI now — or install from source: <code className="text-[#a3e635]">pip install git+{GITHUB_URL}.git</code></p>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href={GITHUB_URL} className="w-full sm:w-auto bg-[#a3e635] text-[#0a0a0a] font-semibold px-8 py-3.5 rounded-xl hover:bg-[#65a30d] transition-colors text-center">
