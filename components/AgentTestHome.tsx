@@ -82,38 +82,21 @@ const REAL_OUTPUTS = [
 
 const PLANS = [
   {
-    name: "Open Source",
-    price: "$0",
-    period: "forever",
-    desc: "The full framework, MIT licensed — free forever, self-hosted",
-    features: [
-      "Everything in the framework",
-      "Unlimited local test runs",
-      "JSON / CSV / HTML / JUnit reports",
-      "pytest plugin & CLI tool",
-      "Community support",
-    ],
-    cta: "Get started",
-    href: `${GITHUB_URL}`,
-    highlight: true,
-    badge: "Available now",
-  },
-  {
     name: "AgentTest Cloud",
-    price: "$49",
+    price: "$29",
     period: "/month per team",
-    desc: "Hosted platform — in development",
+    desc: "Hosted platform — early-bird pricing locked for the first 50 teams",
     features: [
       "Scheduled runs on every PR",
       "Run history & pass-rate trends",
-      "Agent version A/B comparison",
       "Slack / webhook alerts",
       "Hosted secrets & agent registry",
+      "14-day free trial when we launch",
     ],
     cta: "Join waitlist",
     href: "mailto:hello@truzot.com?subject=AgentTest%20Cloud%20waitlist",
-    highlight: false,
-    badge: "Coming soon",
+    highlight: true,
+    badge: "Early-bird −40%",
   },
   {
     name: "Enterprise",
@@ -125,11 +108,29 @@ const PLANS = [
       "Audit logs & data residency",
       "On-prem / VPC deployment",
       "Dedicated support & SLA",
+      "Agent version A/B comparison",
     ],
     cta: "Contact us",
     href: "mailto:hello@truzot.com?subject=AgentTest%20Enterprise",
     highlight: false,
     badge: "Coming soon",
+  },
+  {
+    name: "Open Source",
+    price: "$0",
+    period: "forever",
+    desc: "The MIT-licensed framework — free core, self-hosted. Not a plan; it's how AgentTest distributes.",
+    features: [
+      "Everything in the framework",
+      "Unlimited local test runs",
+      "JSON / CSV / HTML / JUnit reports",
+      "pytest plugin & CLI tool",
+      "Community support",
+    ],
+    cta: "Get started",
+    href: `${GITHUB_URL}`,
+    highlight: false,
+    badge: "Free forever",
   },
 ];
 
@@ -482,7 +483,7 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
             {[
               {
                 q: "Is it really free?",
-                a: "Yes. The framework is MIT licensed and 100% free — unlimited local runs, all features. Cloud and Enterprise tiers are for the hosted platform, which is still in development.",
+                a: "The framework is MIT licensed and free — that's the open-source core. AgentTest Cloud is paid from day one at $29/mo early-bird (regular $49) with a 14-day trial. Enterprise is custom.",
               },
               {
                 q: "Does it work with pytest?",
@@ -523,11 +524,11 @@ agents = {"MyAgent": my_agent}`}</CodeBlock>
       <section id="pricing" className="py-24 px-6 bg-[#141414] border-y border-[#27272a] scroll-mt-16">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Simple pricing</h2>
+            <h2 className="text-4xl font-bold mb-4">Pricing</h2>
             <p className="text-lg text-[#a1a1aa] max-w-2xl mx-auto">
-              The framework is free and MIT licensed — forever. We monetize the hosted
-              platform, not your tests. Same model as GitLab or Datadog: the core is free,
-              teams pay for the platform.
+              AgentTest Cloud is paid from day one — no free tier. Early teams lock
+              in $29/mo (regular $49). The open-source framework stays MIT free:
+              that&apos;s distribution, not a plan.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
