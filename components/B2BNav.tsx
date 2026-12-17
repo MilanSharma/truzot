@@ -1,7 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { Database, FileText, Mail, Github, Linkedin } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export default function B2BNav() {
+  const [open, setOpen] = useState(false);
+
   const navLinks = [
     { href: "/datasets", label: "Datasets" },
     { href: "/custom-data", label: "Custom Data" },
@@ -36,16 +41,41 @@ export default function B2BNav() {
           </Link>
         </div>
 
-        {/* Mobile Menu Button - Simplified */}
-        <div className="md:hidden">
+        {/* Mobile Menu */}
+        <div className="md:hidden flex items-center gap-3">
           <Link
             href="/custom-data"
             className="btn-primary text-sm px-4 py-2"
           >
             Request Data
           </Link>
+          <button
+            onClick={() => setOpen(!open)}
+            className="p-2 text-[var(--text-muted)] hover:text-[var(--text)] transition"
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile dropdown */}
+      {open && (
+        <div className="md:hidden border-t border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-xl">
+          <div className="px-6 py-4 flex flex-col gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="py-3 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition border-b border-[var(--border)] last:border-0"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
