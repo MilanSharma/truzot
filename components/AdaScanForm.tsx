@@ -67,7 +67,7 @@ export default function AdaScanForm() {
             onChange={(e) => setUrl(e.target.value)}
             required
             aria-required="true"
-            className="w-full bg-[#141414] border border-[#27272a] rounded-lg px-4 py-3 text-[#fafafa] placeholder-[#71717a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]"
+            className="w-full bg-[#141414] border border-[#27272a] rounded-lg px-4 py-3 text-[#fafafa] placeholder-[#a1a1aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]"
           />
         </div>
         <div>
@@ -84,7 +84,7 @@ export default function AdaScanForm() {
             onChange={(e) => setEmail(e.target.value)}
             required
             aria-required="true"
-            className="w-full bg-[#141414] border border-[#27272a] rounded-lg px-4 py-3 text-[#fafafa] placeholder-[#71717a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]"
+            className="w-full bg-[#141414] border border-[#27272a] rounded-lg px-4 py-3 text-[#fafafa] placeholder-[#a1a1aa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]"
           />
         </div>
       </div>

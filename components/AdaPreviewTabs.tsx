@@ -25,7 +25,7 @@ function ReportTab() {
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="text-left text-[#71717a] border-b border-[#27272a]">
+            <tr className="text-left text-[#a1a1aa] border-b border-[#27272a]">
               <th className="py-2 pr-4 font-medium">Rule</th>
               <th className="py-2 font-medium text-right">Instances</th>
             </tr>
@@ -64,7 +64,7 @@ function DiffTab() {
   ];
   return (
     <div className="text-left">
-      <p className="text-xs text-[#71717a] mb-3 font-mono">
+      <p className="text-xs text-[#a1a1aa] mb-3 font-mono">
         snippets/cart-drawer.liquid · preview theme #142
       </p>
       <pre className="bg-[#0a0a0a] border border-[#27272a] rounded-lg p-4 text-xs leading-relaxed overflow-x-auto">
@@ -110,7 +110,7 @@ function LogTab() {
           <li key={i} className="flex gap-3 text-sm">
             <span className="text-[#a3e635] shrink-0">✓</span>
             <div>
-              <span className="font-mono text-xs text-[#71717a] block">{ts}</span>
+              <span className="font-mono text-xs text-[#a1a1aa] block">{ts}</span>
               <span className="text-[#fafafa]">{what}</span>
             </div>
           </li>

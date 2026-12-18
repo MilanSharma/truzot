@@ -310,7 +310,7 @@ export default function AdaHome() {
             <div className="space-y-8">
               {STEPS.map((s) => (
                 <div key={s.step} className="flex gap-6 items-start border border-[#27272a] rounded-xl p-6 bg-[#0a0a0a]">
-                  <div aria-hidden="true" className="text-4xl font-bold text-[#a3e635]/30 shrink-0 w-16">{s.step}</div>
+                  <div aria-hidden="true" className="text-4xl font-bold text-[#a3e635]/40 shrink-0 w-16">{s.step}</div>
                   <div>
                     <h3 className="font-semibold text-lg mb-2">{s.title}</h3>
                     <p className="text-[#a1a1aa] text-sm leading-relaxed">{s.desc}</p>
@@ -391,7 +391,7 @@ export default function AdaHome() {
 
             <p className="text-center text-sm text-[#a1a1aa] mt-10">
               Questions before buying? Email{" "}
-              <a className="text-[#a3e635] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href={CONTACT}>
+              <a className="text-[#a3e635] underline hover:text-[#d9f99d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href={CONTACT}>
                 hello@truzot.com
               </a>{" "}
               or book a 15-min technical walkthrough.
@@ -417,7 +417,7 @@ export default function AdaHome() {
             <AdaScanForm />
             <p className="text-sm text-[#a1a1aa] mt-8">
               Prefer email?{" "}
-              <a className="text-[#a3e635] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href={CONTACT}>
+              <a className="text-[#a3e635] underline hover:text-[#d9f99d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href={CONTACT}>
                 hello@truzot.com
               </a>
             </p>
