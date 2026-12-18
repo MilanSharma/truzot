@@ -10,7 +10,8 @@ const STRIPE = {
   managed: "https://buy.stripe.com/4gM8wQ1jufUP33eeyjcQU04",
 };
 const BUSINESS_CONTACT =
-  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ?? "hello@truzot.com";
+  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ??
+  "Truzot · S Jentilly Ln · Tempe, AZ 85281";
 
 const STATS = [
   { value: "3,117+", label: "Federal ADA website lawsuits filed in 2025 (+27% YoY)" },
