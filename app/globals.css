@@ -312,3 +312,15 @@ input[type="email"]::placeholder {
 
 summary::-webkit-details-marker { display: none; }
 summary { list-style: none; }
+
+/* ADA landing page - WCAG 2.2 AA focus visibility */
+.ada-page a:focus-visible,
+.ada-page button:focus-visible,
+.ada-page input:focus-visible,
+.ada-page select:focus-visible,
+.ada-page textarea:focus-visible,
+.ada-page summary:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

@@ -15,7 +15,7 @@ export default function AdaHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[#27272a] bg-[#0a0a0a]/80 backdrop-blur-md">
+    <nav aria-label="Primary" className="fixed top-0 left-0 right-0 z-50 border-b border-[#27272a] bg-[#0a0a0a]/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
         <a href="/ada" className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-[#a3e635] flex items-center justify-center">
