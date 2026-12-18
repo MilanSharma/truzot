@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import AgentTestHome from "@/components/AgentTestHome";
+import AdaHome from "@/components/AdaHome";
 import { SITE_CONFIG } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "AgentTest by Truzot — Test AI Agents Before They Fail",
+  title: "ADA Website Compliance for Shopify & WooCommerce — Truzot",
   description:
-    "AgentTest is the open-source framework by Truzot for testing AI agents. Define scenarios, run them against any Python callable, and catch failures before they reach production. pytest-native, zero dependencies, MIT licensed.",
+    "Federal ADA website lawsuits hit a record 3,117 in 2025. Truzot scans your Shopify or WooCommerce store like a plaintiff's expert, fixes the actual theme code — not an overlay — and keeps a dated conformance log. Free scan in 24 hours.",
   alternates: { canonical: SITE_CONFIG.url },
   openGraph: {
-    title: "AgentTest — Test AI Agents Before They Fail",
+    title: "ADA Website Compliance for Shopify & WooCommerce — Truzot",
     description:
-      "Open-source framework for testing AI agents. pytest-native, custom evaluators, retries, JUnit reports. By Truzot.",
+      "Real WCAG 2.2 AA code remediation + conformance evidence for e-commerce. Free scan, fixed-price audit, protection plans from $299/mo.",
     url: SITE_CONFIG.url,
   },
 };
 
 export default function LandingPage() {
-  return <AgentTestHome />;
+  return <AdaHome />;
 }

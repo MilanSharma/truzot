@@ -10,7 +10,6 @@ export default function B2BNav() {
   const navLinks = [
     { href: "/datasets", label: "Datasets" },
     { href: "/custom-data", label: "Custom Data" },
-    { href: "/agenttest", label: "AgentTest" },
     { href: "/about", label: "About" },
   ];
 

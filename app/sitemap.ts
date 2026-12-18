@@ -45,18 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     {
-      url: `${siteUrl}/ada`,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-      lastModified: new Date(),
-    },
-    {
-      url: `${siteUrl}/agenttest`,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-      lastModified: new Date(),
-    },
-    {
       url: `${siteUrl}/datasets`,
       changeFrequency: "weekly" as const,
       priority: 0.8,
