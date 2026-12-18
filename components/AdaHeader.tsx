@@ -9,15 +9,13 @@ const LINKS = [
   { label: "FAQ", href: "#faq" },
 ];
 
-const CONTACT = "mailto:hello@truzot.com?subject=ADA%20Compliance%20Audit";
-
 export default function AdaHeader() {
   const [open, setOpen] = useState(false);
 
   return (
     <nav aria-label="Primary" className="fixed top-0 left-0 right-0 z-50 border-b border-[#27272a] bg-[#0a0a0a]/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-        <a href="/ada" className="flex items-center gap-2">
+        <a href="/" className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-[#a3e635] flex items-center justify-center">
             <span className="text-[#0a0a0a] font-bold text-sm">T</span>
           </div>
@@ -37,8 +35,8 @@ export default function AdaHeader() {
 
         <div className="flex items-center gap-4">
           <a
-            href={CONTACT}
-            className="hidden sm:inline-flex bg-[#a3e635] text-[#0a0a0a] text-sm font-semibold px-5 py-2 rounded-lg hover:bg-[#65a30d] transition-colors"
+            href="#get-scan"
+            className="hidden sm:inline-flex bg-[#a3e635] text-[#0a0a0a] text-sm font-semibold px-5 py-2 rounded-lg hover:bg-[#65a30d] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]"
           >
             Get a free scan
           </a>
@@ -64,7 +62,7 @@ export default function AdaHeader() {
               {l.label}
             </a>
           ))}
-          <a href={CONTACT} className="bg-[#a3e635] text-[#0a0a0a] font-semibold px-5 py-2.5 rounded-lg text-center">
+          <a href="#get-scan" onClick={() => setOpen(false)} className="bg-[#a3e635] text-[#0a0a0a] font-semibold px-5 py-2.5 rounded-lg text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]">
             Get a free scan
           </a>
         </div>

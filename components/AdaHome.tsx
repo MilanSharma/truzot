@@ -186,15 +186,9 @@ const FAQS = [
 export default function AdaHome() {
   return (
     <div className="ada-page min-h-screen bg-[#0a0a0a] text-[#fafafa]">
-      <a
-        href="#main"
-        className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-[#a3e635] focus:text-[#0a0a0a] focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold"
-      >
-        Skip to main content
-      </a>
       <AdaHeader />
 
-      <main id="main">
+      <main id="main-content">
         {/* Hero */}
         <section className="pt-32 pb-20 px-6 text-center" aria-labelledby="hero-heading">
           <div className="inline-flex items-center gap-2 border border-[#27272a] rounded-full px-4 py-1.5 text-sm text-[#a1a1aa] mb-8">
@@ -405,7 +399,11 @@ export default function AdaHome() {
               <a className="text-[#a3e635] underline hover:text-[#d9f99d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href={CONTACT}>
                 hello@truzot.com
               </a>{" "}
-              or book a 15-min technical walkthrough.
+              or{" "}
+              <a className="text-[#a3e635] underline hover:text-[#d9f99d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href="mailto:hello@truzot.com?subject=ADA%20walkthrough%20request">
+                book a 15-min technical walkthrough
+              </a>
+              .
             </p>
           </div>
         </section>
@@ -452,9 +450,9 @@ export default function AdaHome() {
               </p>
             </div>
             <nav aria-label="Legal" className="flex flex-col gap-2 text-sm">
-              <a className="text-[#a1a1aa] hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded w-fit" href="/privacy">Privacy Policy</a>
-              <a className="text-[#a1a1aa] hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded w-fit" href="/terms">Terms of Service</a>
-              <a className="text-[#a1a1aa] hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded w-fit" href="/refund">Refund &amp; Cancellation Policy</a>
+              <a className="text-[#a1a1aa] hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded w-fit" href="/legal/privacy">Privacy Policy</a>
+              <a className="text-[#a1a1aa] hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded w-fit" href="/legal/terms">Terms of Service</a>
+              <a className="text-[#a1a1aa] hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded w-fit" href="/legal/refund">Refund &amp; Cancellation Policy</a>
               <a className="text-[#a1a1aa] hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded w-fit" href={CONTACT}>Contact — hello@truzot.com</a>
             </nav>
           </div>

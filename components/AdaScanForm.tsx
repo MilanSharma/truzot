@@ -1,14 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 export default function AdaScanForm() {
+  // useId keeps input ids unique - this form renders twice on the page.
+  const uid = useId();
+  const urlId = `ada-store-url-${uid}`;
+  const emailId = `ada-work-email-${uid}`;
   const [url, setUrl] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [trap, setTrap] = useState(""); // honeypot - humans never see/fill this
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -18,7 +23,7 @@ export default function AdaScanForm() {
       const res = await fetch("/api/ada-scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, email, source: "ada_landing" }),
+        body: JSON.stringify({ url, email, source: "ada_landing", company_website: trap }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -51,13 +56,25 @@ export default function AdaScanForm() {
 
   return (
     <form onSubmit={onSubmit} className="max-w-xl mx-auto text-left" noValidate={false}>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor={`${emailId}-hp`}>Company website</label>
+        <input
+          id={`${emailId}-hp`}
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={trap}
+          onChange={(e) => setTrap(e.target.value)}
+        />
+      </div>
       <div className="grid sm:grid-cols-2 gap-3">
         <div>
-          <label htmlFor="ada-store-url" className="block text-sm text-[#a1a1aa] mb-1.5">
+          <label htmlFor={urlId} className="block text-sm text-[#a1a1aa] mb-1.5">
             Store URL
           </label>
           <input
-            id="ada-store-url"
+            id={urlId}
             name="url"
             type="text"
             inputMode="url"
@@ -71,11 +88,11 @@ export default function AdaScanForm() {
           />
         </div>
         <div>
-          <label htmlFor="ada-work-email" className="block text-sm text-[#a1a1aa] mb-1.5">
+          <label htmlFor={emailId} className="block text-sm text-[#a1a1aa] mb-1.5">
             Work email
           </label>
           <input
-            id="ada-work-email"
+            id={emailId}
             name="email"
             type="email"
             autoComplete="email"
