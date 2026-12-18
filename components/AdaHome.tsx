@@ -6,7 +6,7 @@ const STATS = [
   { value: "3,117+", label: "Federal ADA website lawsuits filed in 2025 (+27% YoY)" },
   { value: "$15k–25k", label: "Typical cost to defend a single lawsuit" },
   { value: "$1M", label: "FTC fine against AccessiBe for false compliance claims (Apr 2025)" },
-  { value: "1,400+", label: "Sued companies in 2025 that already had an overlay widget installed" },
+  { value: "1,416", label: "Sued companies in 2025 that already had an overlay widget installed" },
 ];
 
 const FEATURES = [
@@ -17,7 +17,7 @@ const FEATURES = [
   },
   {
     title: "Conformance evidence log",
-    desc: "Every scan, fix, and commit is timestamped into a dated audit trail — the documented, ongoing remediation program courts now ask for. This is what got the Moscot.com ADA suit dismissed in March 2026.",
+    desc: "Every scan, fix, and commit is timestamped into a dated audit trail — the documented, ongoing remediation program courts weigh. Dated remediation evidence supported the mootness dismissal in Jones v. Moscot.com (S.D.N.Y., Mar. 2026).",
     icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
   },
   {
@@ -26,7 +26,7 @@ const FEATURES = [
     icon: "M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5",
   },
   {
-    title: "Zero checkout risk",
+    title: "Your live store is never touched",
     desc: "All fixes ship on an unpublished duplicate theme first. Automated re-scans verify no regressions before you ever click Publish. Your store never goes down.",
     icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
   },
@@ -41,7 +41,7 @@ const STEPS = [
   {
     step: "02",
     title: "Audit & fix plan",
-    desc: "A prioritized remediation roadmap: which violations plaintiffs target first (checkout, cart drawers, product forms), what each fix involves, and what it costs. Fixed price, no hourly billing.",
+    desc: "A prioritized remediation roadmap: which violations plaintiffs target first (cart drawers, product forms, promotional modals), what each fix involves, and what it costs. Fixed price, no hourly billing.",
   },
   {
     step: "03",
@@ -58,7 +58,7 @@ const PLANS = [
     desc: "See exactly what a plaintiff's lawyer would find.",
     features: [
       "WCAG 2.2 AA scan of 5+ key pages",
-      "Keyboard-trap check on cart/checkout",
+      "Keyboard-trap check on the cart flow",
       "Overlay-widget detection (AccessiBe/UserWay/etc.)",
       "Plain-English violation report in 24h",
     ],
@@ -122,11 +122,11 @@ const FAQS = [
   },
   {
     q: "Isn't an accessibility overlay (AccessiBe, UserWay) enough?",
-    a: "No — and the market agrees. Over 1,400 companies sued in 2025 already had overlays installed, and the FTC fined AccessiBe $1M in April 2025 for claiming overlays provide compliance. Courts and plaintiffs' experts specifically test for real code-level barriers: keyboard traps in cart drawers, missing ARIA labels, unlabeled form fields. Overlays don't fix those.",
+    a: "No — and the market agrees. 1,416 companies sued in 2025 already had overlays installed, and the FTC fined AccessiBe $1M in April 2025 for claiming overlays provide compliance. Courts and plaintiffs' experts specifically test for real code-level barriers: keyboard traps in cart drawers, missing ARIA labels, unlabeled form fields. Overlays don't fix those.",
   },
   {
     q: "Will fixing my site guarantee I won't be sued?",
-    a: "No one can honestly guarantee that — and be wary of anyone who does. What we provide is a documented, ongoing WCAG 2.2 AA remediation program: real code fixes, dated evidence logs, and re-scans as your store changes. That documented effort is exactly what courts now consider when dismissing claims (see Jones v. Moscot.com, March 2026). We are engineers, not lawyers — we don't provide legal advice.",
+    a: "No one can honestly guarantee that — and be wary of anyone who does. What we provide is a documented, ongoing WCAG 2.2 AA remediation program: real code fixes, dated evidence logs, and re-scans as your store changes. Dated remediation evidence supported a mootness dismissal in Jones v. Moscot.com (S.D.N.Y., Mar. 2026) — one fact-specific ruling, not a guarantee. We are engineers, not lawyers — we don't provide legal advice.",
   },
   {
     q: "Do I need to give you access to my live store?",
@@ -166,12 +166,12 @@ export default function AdaHome() {
           ADA Title III · WCAG 2.2 AA · Shopify &amp; WooCommerce
         </div>
         <h1 className="text-4xl sm:text-6xl font-bold tracking-tight mb-6 max-w-4xl mx-auto leading-tight">
-          ADA lawsuits are filing. Your overlay widget won't save you.
+          ADA lawsuits are piling up. Your overlay widget won't save you.
         </h1>
         <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto mb-10 leading-relaxed">
           We scan your store like a plaintiff's expert does, fix the actual
           theme code — not an overlay script — and keep a dated conformance
-          log that courts now look for.
+          log that courts weigh documented, ongoing remediation for.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href={CONTACT} className="bg-[#a3e635] text-[#0a0a0a] font-semibold px-8 py-3.5 rounded-xl hover:bg-[#65a30d] transition-colors text-center">
@@ -194,7 +194,10 @@ export default function AdaHome() {
           ))}
         </div>
         <p className="text-center text-xs text-[#71717a] mt-8">
-          Sources: federal court filing data, FTC enforcement action (Apr 2025), industry surveys.
+          Sources:{" "}
+          <a className="underline hover:text-[#a1a1aa]" href="https://usablenet.com/2025-year-end-digital-accessibility-lawsuit-report/" target="_blank" rel="noopener noreferrer">UsableNet 2025 lawsuit report</a>,{" "}
+          <a className="underline hover:text-[#a1a1aa]" href="https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-finalizes-order-prohibiting-accessibe-deceptive-sales-practices" target="_blank" rel="noopener noreferrer">FTC AccessiBe order</a>,{" "}
+          industry overlay-tracking data. Defense cost is a commonly reported range.
         </p>
       </section>
 
@@ -206,7 +209,7 @@ export default function AdaHome() {
           </h2>
           <p className="text-[#a1a1aa] text-center mb-12 max-w-2xl mx-auto leading-relaxed">
             In April 2025 the FTC fined AccessiBe $1 million and barred it from
-            claiming overlays deliver WCAG compliance. In 2025, over 1,400
+            claiming overlays deliver WCAG compliance. In 2025, 1,416
             companies that were sued already had an overlay installed. Courts
             now ask for documented, ongoing remediation — not a script tag.
           </p>
@@ -228,7 +231,7 @@ export default function AdaHome() {
                 <li>· Real keyboard navigation &amp; screen-reader paths</li>
                 <li>· Dated conformance evidence log</li>
                 <li>· Re-scans as your store changes</li>
-                <li>· The defense that gets cases dismissed</li>
+                <li>· Documented remediation courts have credited</li>
               </ul>
             </div>
           </div>
@@ -241,7 +244,7 @@ export default function AdaHome() {
           <h2 className="text-3xl font-bold text-center mb-4">Built for how plaintiffs test</h2>
           <p className="text-[#a1a1aa] text-center mb-12 max-w-2xl mx-auto">
             Demand-letter plaintiffs run automated scanners, then manually
-            keyboard-test checkout flows. We do both — plus the fixes.
+            keyboard-test cart flows. We do both — plus the fixes.
           </p>
           <div className="grid sm:grid-cols-2 gap-6">
             {FEATURES.map((f) => (
@@ -326,7 +329,7 @@ export default function AdaHome() {
             ))}
           </div>
           <p className="text-center text-xs text-[#71717a] mt-8">
-            WooCommerce and non-Shopify platforms quoted per engagement. Protection covers ongoing monitoring and new-violation fixes — the initial remediation sprint is priced once from your audit. Your live store is never touched without approval.
+            WooCommerce and non-Shopify platforms quoted per engagement. Initial cleanup is a one-time sprint priced from your audit (typically $1,500–$5,000 depending on violation count); Protection then covers ongoing monitoring and new-violation fixes at $299/mo. Your live store is never touched without approval.
           </p>
         </div>
       </section>
