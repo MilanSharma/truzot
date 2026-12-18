@@ -76,7 +76,8 @@ const PLANS = [
       "Prioritized fix plan with WCAG citations",
       "30-minute walkthrough call",
       "You or your developer can use the plan directly",
-      "Audit only — code fixes are scoped separately",
+      "$497 credited toward Protection month 1 if you upgrade within 30 days",
+      "Audit only — remediation is scoped as a fixed-price sprint",
     ],
     cta: "Book an audit",
     highlight: false,
@@ -85,10 +86,11 @@ const PLANS = [
     name: "Protection Plan",
     price: "$299",
     period: "/month",
-    desc: "We fix it and keep it fixed as your store changes.",
+    desc: "Ongoing compliance — we keep your store fixed as it changes.",
     features: [
       "Weekly automated re-scans",
-      "Theme code fixes shipped as preview-theme PRs",
+      "Fix PRs for new violations shipped to a preview theme",
+      "Initial remediation sprint priced from your audit",
       "Human QA sign-off before publish",
       "Dated conformance evidence log",
       "Accessible /pages/accessibility statement",
@@ -169,7 +171,7 @@ export default function AdaHome() {
         <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto mb-10 leading-relaxed">
           We scan your store like a plaintiff's expert does, fix the actual
           theme code — not an overlay script — and keep a dated conformance
-          log that holds up in court.
+          log that courts now look for.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a href={CONTACT} className="bg-[#a3e635] text-[#0a0a0a] font-semibold px-8 py-3.5 rounded-xl hover:bg-[#65a30d] transition-colors text-center">
@@ -324,7 +326,7 @@ export default function AdaHome() {
             ))}
           </div>
           <p className="text-center text-xs text-[#71717a] mt-8">
-            WooCommerce and non-Shopify platforms quoted per engagement. All work on duplicate themes — your live store is never touched without approval.
+            WooCommerce and non-Shopify platforms quoted per engagement. Protection covers ongoing monitoring and new-violation fixes — the initial remediation sprint is priced once from your audit. Your live store is never touched without approval.
           </p>
         </div>
       </section>
