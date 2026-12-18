@@ -310,7 +310,7 @@ export default function AdaHome() {
             <div className="space-y-8">
               {STEPS.map((s) => (
                 <div key={s.step} className="flex gap-6 items-start border border-[#27272a] rounded-xl p-6 bg-[#0a0a0a]">
-                  <div aria-hidden="true" className="text-4xl font-bold text-[#a3e635]/40 shrink-0 w-16">{s.step}</div>
+                  <div aria-hidden="true" className="text-4xl font-bold text-[#a3e635] shrink-0 w-16">{s.step}</div>
                   <div>
                     <h3 className="font-semibold text-lg mb-2">{s.title}</h3>
                     <p className="text-[#a1a1aa] text-sm leading-relaxed">{s.desc}</p>
