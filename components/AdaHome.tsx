@@ -1,0 +1,357 @@
+import AdaHeader from "@/components/AdaHeader";
+
+const CONTACT = "mailto:hello@truzot.com?subject=ADA%20Compliance%20Audit";
+
+const STATS = [
+  { value: "3,117+", label: "Federal ADA website lawsuits filed in 2025 (+27% YoY)" },
+  { value: "$15k–25k", label: "Typical cost to defend a single lawsuit" },
+  { value: "$1M", label: "FTC fine against AccessiBe for false compliance claims (Apr 2025)" },
+  { value: "1,400+", label: "Sued companies in 2025 that already had an overlay widget installed" },
+];
+
+const FEATURES = [
+  {
+    title: "Real code fixes, not overlays",
+    desc: "We remediate your Shopify Liquid theme, HTML, CSS, and JavaScript directly — semantic markup, focus management, ARIA, alt text, keyboard paths. Overlays don't survive a courtroom; code fixes do.",
+    icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z",
+  },
+  {
+    title: "Conformance evidence log",
+    desc: "Every scan, fix, and commit is timestamped into a dated audit trail — the documented, ongoing remediation program courts now ask for. This is what got the Moscot.com ADA suit dismissed in March 2026.",
+    icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
+  },
+  {
+    title: "Keyboard & screen-reader tested",
+    desc: "Automated axe-core scans catch ~30-50% of WCAG issues. We manually test Tab navigation, focus traps in cart drawers, NVDA/VoiceOver flows — the barriers plaintiffs' experts target.",
+    icon: "M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5",
+  },
+  {
+    title: "Zero checkout risk",
+    desc: "All fixes ship on an unpublished duplicate theme first. Automated re-scans verify no regressions before you ever click Publish. Your store never goes down.",
+    icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
+  },
+];
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Free scan",
+    desc: "We crawl your store's key pages — home, collection, product, cart, search — with axe-core WCAG 2.2 AA checks, keyboard-trap detection, and overlay-widget detection. You get a plain-English violation report within 24 hours.",
+  },
+  {
+    step: "02",
+    title: "Audit & fix plan",
+    desc: "A prioritized remediation roadmap: which violations plaintiffs target first (checkout, cart drawers, product forms), what each fix involves, and what it costs. Fixed price, no hourly billing.",
+  },
+  {
+    step: "03",
+    title: "Remediate & protect",
+    desc: "We fix your theme code on a duplicate theme, verify with automated + manual testing, and hand you a publish-ready theme plus a conformance evidence log. Ongoing plans re-scan weekly as your store changes.",
+  },
+];
+
+const PLANS = [
+  {
+    name: "Free Scan",
+    price: "$0",
+    period: "one-time",
+    desc: "See exactly what a plaintiff's lawyer would find.",
+    features: [
+      "WCAG 2.2 AA scan of 5+ key pages",
+      "Keyboard-trap check on cart/checkout",
+      "Overlay-widget detection (AccessiBe/UserWay/etc.)",
+      "Plain-English violation report in 24h",
+    ],
+    cta: "Request free scan",
+    highlight: false,
+  },
+  {
+    name: "ADA Audit",
+    price: "$497",
+    period: "one-time",
+    desc: "Know exactly what to fix, in what order, and what it costs.",
+    features: [
+      "Everything in Free Scan",
+      "Manual keyboard + screen-reader testing",
+      "Prioritized fix plan with WCAG citations",
+      "30-minute walkthrough call",
+      "You or your developer can use the plan directly",
+    ],
+    cta: "Book an audit",
+    highlight: false,
+  },
+  {
+    name: "Protection Plan",
+    price: "$299",
+    period: "/month",
+    desc: "We fix it and keep it fixed as your store changes.",
+    features: [
+      "Weekly automated re-scans",
+      "Theme code fixes shipped as preview-theme PRs",
+      "Human QA sign-off before publish",
+      "Dated conformance evidence log",
+      "Accessible /pages/accessibility statement",
+      "Cancel anytime",
+    ],
+    cta: "Start protection",
+    highlight: true,
+  },
+  {
+    name: "Managed",
+    price: "$599",
+    period: "/month",
+    desc: "Done-for-you compliance for high-risk catalogs.",
+    features: [
+      "Everything in Protection",
+      "App & third-party widget remediation (Klaviyo, reviews, chat)",
+      "Quarterly manual audit",
+      "Priority support & compliance documentation for counsel",
+    ],
+    cta: "Talk to us",
+    highlight: false,
+  },
+];
+
+const FAQS = [
+  {
+    q: "Isn't an accessibility overlay (AccessiBe, UserWay) enough?",
+    a: "No — and the market agrees. Over 1,400 companies sued in 2025 already had overlays installed, and the FTC fined AccessiBe $1M in April 2025 for claiming overlays provide compliance. Courts and plaintiffs' experts specifically test for real code-level barriers: keyboard traps in cart drawers, missing ARIA labels, unlabeled form fields. Overlays don't fix those.",
+  },
+  {
+    q: "Will fixing my site guarantee I won't be sued?",
+    a: "No one can honestly guarantee that — and be wary of anyone who does. What we provide is a documented, ongoing WCAG 2.2 AA remediation program: real code fixes, dated evidence logs, and re-scans as your store changes. That documented effort is exactly what courts now consider when dismissing claims (see Jones v. Moscot.com, March 2026). We are engineers, not lawyers — we don't provide legal advice.",
+  },
+  {
+    q: "Do I need to give you access to my live store?",
+    a: "Never for scanning — our crawler only reads public pages. For fixes, we work on an unpublished duplicate of your theme via Shopify collaborator access, verify everything, and you click Publish when you're satisfied. Your live store stays untouched until you approve.",
+  },
+  {
+    q: "How long does remediation take?",
+    a: "A typical Shopify theme audit-to-publish cycle is 1-2 weeks. The free scan report comes back within 24 hours, and the audit includes a fixed-price fix plan so there are no surprises.",
+  },
+  {
+    q: "Do you work with WooCommerce too?",
+    a: "Yes — the same WCAG 2.2 AA standard applies. WooCommerce remediation is quoted per-theme since plugin stacks vary more than Shopify's.",
+  },
+];
+
+function FaqItem({ q, a }: { q: string; a: string }) {
+  return (
+    <details className="group border border-[#27272a] rounded-xl bg-[#0a0a0a]">
+      <summary className="cursor-pointer px-6 py-4 font-medium text-[#fafafa] list-none flex items-center justify-between">
+        {q}
+        <span className="text-[#a3e635] group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+      </summary>
+      <p className="px-6 pb-5 text-[#a1a1aa] text-sm leading-relaxed">{a}</p>
+    </details>
+  );
+}
+
+export default function AdaHome() {
+  return (
+    <main id="main-content" className="min-h-screen bg-[#0a0a0a] text-[#fafafa]">
+      <AdaHeader />
+
+      {/* Hero */}
+      <section className="pt-32 pb-20 px-6 text-center">
+        <div className="inline-flex items-center gap-2 border border-[#27272a] rounded-full px-4 py-1.5 text-sm text-[#a1a1aa] mb-8">
+          <span className="w-2 h-2 rounded-full bg-[#a3e635]"></span>
+          ADA Title III · WCAG 2.2 AA · Shopify &amp; WooCommerce
+        </div>
+        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight mb-6 max-w-4xl mx-auto leading-tight">
+          ADA lawsuits are filing. Your overlay widget won't save you.
+        </h1>
+        <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto mb-10 leading-relaxed">
+          We scan your store like a plaintiff's expert does, fix the actual
+          theme code — not an overlay script — and keep a dated conformance
+          log that holds up in court.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href={CONTACT} className="bg-[#a3e635] text-[#0a0a0a] font-semibold px-8 py-3.5 rounded-xl hover:bg-[#65a30d] transition-colors text-center">
+            Get a free ADA scan
+          </a>
+          <a href="#how-it-works" className="border border-[#27272a] text-[#fafafa] font-medium px-8 py-3.5 rounded-xl hover:border-[#65a30d] transition-colors text-center">
+            See how it works
+          </a>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section id="risk" className="border-y border-[#27272a] bg-[#141414] py-12 px-6">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <div className="text-3xl font-bold text-[#a3e635] mb-2">{s.value}</div>
+              <div className="text-sm text-[#a1a1aa] leading-snug">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Why overlays fail */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-3xl font-bold mb-4 text-center">
+            The widget market just became a legal liability
+          </h2>
+          <p className="text-[#a1a1aa] text-center mb-12 max-w-2xl mx-auto leading-relaxed">
+            In April 2025 the FTC fined AccessiBe $1 million and barred it from
+            claiming overlays deliver WCAG compliance. In 2025, over 1,400
+            companies that were sued already had an overlay installed. Courts
+            now ask for documented, ongoing remediation — not a script tag.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="border border-[#27272a] rounded-xl p-6 bg-[#141414]">
+              <div className="text-[#f87171] font-semibold mb-2">Overlay widgets</div>
+              <ul className="text-sm text-[#a1a1aa] space-y-2">
+                <li>· Inject a toolbar; don't fix your code</li>
+                <li>· Can't fix keyboard traps in cart drawers</li>
+                <li>· Can't add semantic labels to your forms</li>
+                <li>· Discredited by FTC; plaintiffs test for it</li>
+                <li>· $39–99/mo for false confidence</li>
+              </ul>
+            </div>
+            <div className="border border-[#65a30d]/40 rounded-xl p-6 bg-[#141414]">
+              <div className="text-[#a3e635] font-semibold mb-2">Truzot code remediation</div>
+              <ul className="text-sm text-[#a1a1aa] space-y-2">
+                <li>· Fixes your actual Liquid theme, HTML, CSS, JS</li>
+                <li>· Real keyboard navigation &amp; screen-reader paths</li>
+                <li>· Dated conformance evidence log</li>
+                <li>· Re-scans as your store changes</li>
+                <li>· The defense that gets cases dismissed</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="py-20 px-6 bg-[#141414] border-y border-[#27272a]">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold text-center mb-4">Built for how plaintiffs test</h2>
+          <p className="text-[#a1a1aa] text-center mb-12 max-w-2xl mx-auto">
+            Demand-letter plaintiffs run automated scanners, then manually
+            keyboard-test checkout flows. We do both — plus the fixes.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="border border-[#27272a] rounded-xl p-6 bg-[#0a0a0a]">
+                <div className="w-10 h-10 rounded-lg bg-[#a3e635]/10 flex items-center justify-center mb-4">
+                  <svg className="w-5 h-5 text-[#a3e635]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={f.icon} />
+                  </svg>
+                </div>
+                <h3 className="font-semibold mb-2">{f.title}</h3>
+                <p className="text-sm text-[#a1a1aa] leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how-it-works" className="py-20 px-6">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-3xl font-bold text-center mb-12">From scan to protected in three steps</h2>
+          <div className="space-y-8">
+            {STEPS.map((s) => (
+              <div key={s.step} className="flex gap-6 items-start border border-[#27272a] rounded-xl p-6 bg-[#141414]">
+                <div className="text-4xl font-bold text-[#a3e635]/30 shrink-0 w-16">{s.step}</div>
+                <div>
+                  <h3 className="font-semibold text-lg mb-2">{s.title}</h3>
+                  <p className="text-[#a1a1aa] text-sm leading-relaxed">{s.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="py-20 px-6 bg-[#141414] border-y border-[#27272a]">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-3xl font-bold text-center mb-4">Simple pricing, no hourly billing</h2>
+          <p className="text-[#a1a1aa] text-center mb-12 max-w-2xl mx-auto">
+            Start with a free scan. Pay only when you want the audit or the fixes.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PLANS.map((p) => (
+              <div
+                key={p.name}
+                className={`border rounded-xl p-6 flex flex-col ${
+                  p.highlight
+                    ? "border-[#a3e635] bg-[#0a0a0a] ring-1 ring-[#a3e635]/40"
+                    : "border-[#27272a] bg-[#0a0a0a]"
+                }`}
+              >
+                {p.highlight && (
+                  <div className="text-xs font-semibold text-[#a3e635] mb-2 uppercase tracking-wide">
+                    Most popular
+                  </div>
+                )}
+                <h3 className="font-semibold text-lg">{p.name}</h3>
+                <div className="mt-3 mb-1">
+                  <span className="text-3xl font-bold">{p.price}</span>
+                  <span className="text-[#a1a1aa] text-sm"> {p.period}</span>
+                </div>
+                <p className="text-sm text-[#a1a1aa] mb-4">{p.desc}</p>
+                <ul className="text-sm text-[#a1a1aa] space-y-2 mb-6 flex-1">
+                  {p.features.map((f) => (
+                    <li key={f} className="flex gap-2">
+                      <span className="text-[#a3e635]">✓</span> {f}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={CONTACT}
+                  className={`block text-center font-semibold py-2.5 rounded-lg transition-colors ${
+                    p.highlight
+                      ? "bg-[#a3e635] text-[#0a0a0a] hover:bg-[#65a30d]"
+                      : "border border-[#27272a] text-[#fafafa] hover:border-[#65a30d]"
+                  }`}
+                >
+                  {p.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-[#71717a] mt-8">
+            WooCommerce and non-Shopify platforms quoted per engagement. All work on duplicate themes — your live store is never touched without approval.
+          </p>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-20 px-6">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-bold text-center mb-12">Questions merchants ask</h2>
+          <div className="space-y-4">
+            {FAQS.map((f) => (
+              <FaqItem key={f.q} q={f.q} a={f.a} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 px-6 border-t border-[#27272a]">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-bold mb-4">Find out what plaintiffs already see</h2>
+          <p className="text-[#a1a1aa] mb-8">
+            Free scan. Plain-English report within 24 hours. No card, no commitment.
+          </p>
+          <a
+            href={CONTACT}
+            className="inline-block bg-[#a3e635] text-[#0a0a0a] font-semibold px-8 py-3.5 rounded-xl hover:bg-[#65a30d] transition-colors"
+          >
+            Request your free scan
+          </a>
+          <p className="text-xs text-[#71717a] mt-6">
+            Truzot is an engineering firm, not a law firm. We provide technical
+            WCAG remediation and documentation — not legal advice.
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
