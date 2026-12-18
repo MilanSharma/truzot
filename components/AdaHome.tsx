@@ -4,7 +4,11 @@ import AdaPreviewTabs from "@/components/AdaPreviewTabs";
 import AdaFaq from "@/components/AdaFaq";
 
 const CONTACT = "mailto:hello@truzot.com?subject=ADA%20Compliance%20Audit";
-const AUDIT_CONTACT = "mailto:hello@truzot.com?subject=ADA%20Audit%20-%20%24497";
+const STRIPE = {
+  audit: "https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02",
+  protection: "https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03",
+  managed: "https://buy.stripe.com/4gM8wQ1jufUP33eeyjcQU04",
+};
 const BUSINESS_CONTACT =
   process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ?? "hello@truzot.com";
 
@@ -87,7 +91,8 @@ const PLANS = [
       "Audit only — remediation is scoped as a fixed-price sprint",
     ],
     cta: "Book an audit",
-    href: AUDIT_CONTACT,
+    href: STRIPE.audit,
+    external: true,
     highlight: false,
   },
   {
@@ -105,7 +110,8 @@ const PLANS = [
       "Cancel anytime",
     ],
     cta: "Start protection",
-    href: CONTACT,
+    href: STRIPE.protection,
+    external: true,
     highlight: true,
   },
   {
@@ -120,7 +126,8 @@ const PLANS = [
       "Priority support & compliance documentation for counsel",
     ],
     cta: "Talk to us",
-    href: CONTACT,
+    href: STRIPE.managed,
+    external: true,
     highlight: false,
   },
 ];
@@ -361,6 +368,9 @@ export default function AdaHome() {
                   </ul>
                   <a
                     href={p.href}
+                    {...("external" in p && p.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                     className={`block text-center font-semibold py-2.5 rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] ${
                       p.highlight
                         ? "bg-[#a3e635] text-[#0a0a0a] hover:bg-[#65a30d]"
