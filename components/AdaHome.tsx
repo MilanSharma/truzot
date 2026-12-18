@@ -226,8 +226,8 @@ export default function AdaHome() {
           </div>
           <p className="text-center text-sm text-[#a1a1aa] mt-8">
             Sources:{" "}
-            <a className="underline hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href="https://usablenet.com/2025-year-end-digital-accessibility-lawsuit-report/" target="_blank" rel="noopener noreferrer">UsableNet 2025 lawsuit report</a>,{" "}
-            <a className="underline hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href="https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-finalizes-order-prohibiting-accessibe-deceptive-sales-practices" target="_blank" rel="noopener noreferrer">FTC AccessiBe order</a>,{" "}
+            <a className="underline hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href="https://info.usablenet.com/2025-year-end-report-on-web-accessibility-lawsuits" target="_blank" rel="noopener noreferrer">UsableNet 2025 lawsuit report</a>,{" "}
+            <a className="underline hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href="https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million" target="_blank" rel="noopener noreferrer">FTC AccessiBe order</a>,{" "}
             industry overlay-tracking data. Defense cost is a commonly reported range.
           </p>
         </section>
