@@ -76,6 +76,7 @@ const PLANS = [
       "Prioritized fix plan with WCAG citations",
       "30-minute walkthrough call",
       "You or your developer can use the plan directly",
+      "Audit only — code fixes are scoped separately",
     ],
     cta: "Book an audit",
     highlight: false,
@@ -113,6 +114,10 @@ const PLANS = [
 ];
 
 const FAQS = [
+  {
+    q: "Why not just use a $29/mo accessibility SaaS tool?",
+    a: "Tools like AccessComply scan your site and hand you a list of issues — they don't fix your code, and their 'fixes' are often more overlay scripts. When a demand letter arrives, a scan report from a SaaS doesn't demonstrate remediation. We fix the actual theme code and maintain the dated conformance log that's become the standard defense. Different product: they're a scanner subscription, we're an engineering remediation program.",
+  },
   {
     q: "Isn't an accessibility overlay (AccessiBe, UserWay) enough?",
     a: "No — and the market agrees. Over 1,400 companies sued in 2025 already had overlays installed, and the FTC fined AccessiBe $1M in April 2025 for claiming overlays provide compliance. Courts and plaintiffs' experts specifically test for real code-level barriers: keyboard traps in cart drawers, missing ARIA labels, unlabeled form fields. Overlays don't fix those.",
@@ -186,6 +191,9 @@ export default function AdaHome() {
             </div>
           ))}
         </div>
+        <p className="text-center text-xs text-[#71717a] mt-8">
+          Sources: federal court filing data, FTC enforcement action (Apr 2025), industry surveys.
+        </p>
       </section>
 
       {/* Why overlays fail */}
