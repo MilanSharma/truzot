@@ -50,7 +50,7 @@ export default function CookieConsent() {
  <div className="flex-1 text-sm leading-relaxed">
  We use optional analytics cookies and marketing tools to improve your
  experience. See our{" "}
- <Link href="/privacy" className="text-blue-400 underline">
+ <Link href="/legal/privacy" className="text-blue-400 underline">
  Privacy Policy
  </Link>{" "}
  for details.

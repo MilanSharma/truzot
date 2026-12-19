@@ -84,7 +84,7 @@ export default function Nav({ showBack = false, user = null }: NavProps) {
         </Link>
         <div className="hidden md:flex items-center gap-6 text-sm font-medium">
           <Link href="/#pricing" className="text-[var(--text-muted)] hover:text-[var(--text)] transition">Pricing</Link>
-          <Link href="/faq" className="text-[var(--text-muted)] hover:text-[var(--text)] transition">FAQ</Link>
+          <Link href="/#faq" className="text-[var(--text-muted)] hover:text-[var(--text)] transition">FAQ</Link>
           
           <button onClick={toggle} className="w-9 h-9 rounded-xl bg-[var(--surface2)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-hover)] flex items-center justify-center transition" aria-label="Toggle theme">
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -95,7 +95,7 @@ export default function Nav({ showBack = false, user = null }: NavProps) {
           ) : (
             <Link href="/login" className="text-[var(--text-muted)] hover:text-[var(--text)] transition">Sign In</Link>
           )}
-          <Link href="/upload" className="btn-primary">Get headshots</Link>
+          <Link href="/#get-scan" className="btn-primary">Get a free scan</Link>
         </div>
       </div>
     </nav>

@@ -38,11 +38,11 @@ export default function BlogPage() {
       <Nav />
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-4xl font-black tracking-tight mb-2 text-[var(--text)]">
-          AI Headshots Blog
+          ADA Compliance Blog
         </h1>
         <p className="text-lg text-[var(--text-muted)] mb-10 font-light">
-          Expert tips, comprehensive guides, and insights about professional AI
-          headshots, LinkedIn optimization, and personal branding.
+          Practical guides to WCAG 2.2 AA remediation, ADA lawsuit prevention,
+          and keeping your store accessible.
         </p>
         <div className="flex flex-col gap-6">
           {posts.map((post) => (

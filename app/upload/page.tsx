@@ -1748,7 +1748,7 @@ function UploadContent() {
                               temporary AI model. Data is automatically deleted
                               in 30 days per the{" "}
                               <Link
-                                href="/privacy"
+                                href="/legal/privacy"
                                 className="text-[var(--lime)] font-medium hover:underline"
                               >
                                 Privacy Policy

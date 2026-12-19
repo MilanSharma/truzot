@@ -107,12 +107,12 @@ export default function Sidebar({
               <p className="text-xs text-white/50 mb-4 leading-relaxed font-medium">
                 Integrate Truzot directly into your app. Generate headshots programmatically.
               </p>
-              <Link
-                href="/contact"
+              <a
+                href="mailto:hello@truzot.com?subject=Enterprise%20API%20access"
                 className="block w-full bg-lime-400/20 hover:bg-lime-400/30 backdrop-blur-md transition py-2.5 rounded-2xl text-xs font-bold text-center active:scale-95 border border-lime-400/20 text-lime-400"
               >
                 Request Access
-              </Link>
+              </a>
             </div>
           </div>
         )}

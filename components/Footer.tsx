@@ -9,15 +9,16 @@ export default function Footer() {
  TRUZOT
  </div>
  <p className="text-sm">
- AI-powered professional headshots without the studio hassle.
+ WCAG 2.2 AA code remediation and conformance evidence for
+ Shopify &amp; WooCommerce stores.
  </p>
  </div>
  <div>
  <h4 className="font-semibold text-white mb-4">Product</h4>
  <ul className="space-y-2 text-sm">
  <li>
- <Link href="/upload" className="hover:text-white transition">
- Create Headshots
+ <Link href="/#get-scan" className="hover:text-white transition">
+ Free ADA Scan
  </Link>
  </li>
  <li>
@@ -36,29 +37,19 @@ export default function Footer() {
  <h4 className="font-semibold text-white mb-4">Company</h4>
  <ul className="space-y-2 text-sm">
  <li>
- <Link href="/about" className="hover:text-white transition">
- About
- </Link>
- </li>
- <li>
  <Link href="/blog" className="hover:text-white transition">
  Blog
  </Link>
  </li>
  <li>
- <Link href="/contact" className="hover:text-white transition">
- Contact
- </Link>
- </li>
- <li>
- <Link href="/affiliates" className="hover:text-white transition">
- Affiliate Program
- </Link>
- </li>
- <li>
- <Link href="/faq" className="hover:text-white transition">
+ <Link href="/#faq" className="hover:text-white transition">
  FAQ
  </Link>
+ </li>
+ <li>
+ <a href="mailto:hello@truzot.com" className="hover:text-white transition">
+ Contact
+ </a>
  </li>
  <li>
  <Link href="/team" className="hover:text-white transition">
@@ -71,17 +62,17 @@ export default function Footer() {
  <h4 className="font-semibold text-white mb-4">Legal</h4>
  <ul className="space-y-2 text-sm">
  <li>
- <Link href="/privacy" className="hover:text-white transition">
+ <Link href="/legal/privacy" className="hover:text-white transition">
  Privacy
  </Link>
  </li>
  <li>
- <Link href="/terms" className="hover:text-white transition">
+ <Link href="/legal/terms" className="hover:text-white transition">
  Terms
  </Link>
  </li>
  <li>
- <Link href="/refund" className="hover:text-white transition">
+ <Link href="/legal/refund" className="hover:text-white transition">
  Refund Policy
  </Link>
  </li>
@@ -89,8 +80,7 @@ export default function Footer() {
  </div>
  </div>
  <div className="max-w-7xl mx-auto border-t border-slate-800 mt-8 pt-8 text-center text-sm">
- &copy; {new Date().getFullYear()} Truzot. Professional headshots,
- AI-generated.
+ &copy; {new Date().getFullYear()} Truzot. ADA compliance &amp; WCAG remediation.
  </div>
  </footer>
  );

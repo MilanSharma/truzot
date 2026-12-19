@@ -1,22 +1,6 @@
 {
   "crons": [
     {
-      "path": "/api/cron/upsell",
-      "schedule": "0 9 * * *"
-    },
-    {
-      "path": "/api/cron/preview-followup",
-      "schedule": "0 10 * * *"
-    },
-    {
-      "path": "/api/cron/second-touch-followup",
-      "schedule": "0 12 * * *"
-    },
-    {
-      "path": "/api/cron/cold-waitlist-nudge",
-      "schedule": "0 13 * * *"
-    },
-    {
       "path": "/api/cron/cleanup",
       "schedule": "0 0 * * *"
     },
