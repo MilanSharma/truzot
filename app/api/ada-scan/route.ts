@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { createLogger } from "@/lib/logger";
+import { sendAdaScanAckEmail, sendAdaScanNotificationEmail } from "@/lib/email";
 
 const log = createLogger("ada-scan");
 
@@ -40,6 +41,18 @@ export async function POST(request: NextRequest) {
     if (error) {
       log.error(`insert failed: ${error.message}`);
       return NextResponse.json({ error: "Could not save request" }, { status: 500 });
+    }
+
+    // Acknowledge the merchant and notify us so the scan actually gets run.
+    // Email failure must never fail the request - the row is already saved.
+    const normalizedUrl = url.startsWith("http") ? url : `https://${url}`;
+    try {
+      await Promise.all([
+        sendAdaScanAckEmail(email, normalizedUrl),
+        sendAdaScanNotificationEmail(normalizedUrl, email),
+      ]);
+    } catch (e) {
+      log.error(`scan emails failed: ${String(e)}`);
     }
     return NextResponse.json({ success: true });
   } catch (e) {

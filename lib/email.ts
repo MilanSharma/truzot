@@ -350,3 +350,82 @@ export async function sendSecondTouchFollowupEmail(email: string, discountCode: 
     html: baseTemplateWithUnsubscribe("Why the preview actually looked like you, and how the price compares.", "Still deciding?", content, unsubscribeUrl),
   }));
 }
+
+// ── ADA compliance product ──────────────────────────────────────────────
+// Separate dark template: the shared baseTemplate footer says "Truzot AI
+// Headshots", which would be wrong branding on every ADA email.
+
+const adaEmailTemplate = (preview: string, title: string, content: string) => `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title}</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0A0A0A; color: #FAFAFA; margin: 0; padding: 0; -webkit-font-smoothing: antialiased;">
+  <div style="display: none; max-height: 0px; overflow: hidden; opacity: 0; color: transparent; mso-hide: all;">${preview}</div>
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background: #0A0A0A; padding: 40px 20px;">
+    <tr><td align="center">
+      <table width="100%" max-width="600" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; background: #141414; border: 1px solid #27272A; border-radius: 16px; overflow: hidden;">
+        <tr><td style="padding: 40px;">
+          ${content}
+        </td></tr>
+        <tr><td style="padding: 24px; text-align: center; border-top: 1px solid #27272A;">
+          <p style="margin: 0; font-size: 12px; color: #A1A1AA; line-height: 1.6;">
+            Truzot · S Jentilly Ln · Tempe, AZ 85281<br/>
+            <a href="https://truzot.com" style="color: #A3E635; text-decoration: none;">truzot.com</a> · Engineering remediation, not legal advice
+          </p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+`;
+
+// Acknowledgment to the merchant who requested a scan. Keeps the "within 24
+// hours" promise honest while the actual scan is run manually.
+export async function sendAdaScanAckEmail(email: string, storeUrl: string) {
+  const safeUrl = storeUrl.replace(/[<>&"]/g, "");
+  const content = `
+    <h1 style="margin: 0 0 16px; font-size: 26px; font-weight: 800; color: #FAFAFA;">Your scan request is in.</h1>
+    <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: #A1A1AA;">
+      We're scanning <strong style="color: #FAFAFA;">${safeUrl}</strong> now — home, collection, product, cart, and search pages — with WCAG 2.2 AA checks, keyboard-trap detection, and overlay-widget detection.
+    </p>
+    <p style="margin: 0 0 24px; font-size: 15px; line-height: 1.6; color: #A1A1AA;">
+      Your plain-English report lands in this inbox within <strong style="color: #FAFAFA;">24 hours</strong>. No card, no store access, no follow-up spam — the report is yours even if you never reply.
+    </p>
+    <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #71717A;">
+      P.S. If your report shows critical issues, the <a href="https://truzot.com/#pricing" style="color: #A3E635;">$497 audit</a> is credited 100% toward your first month of protection.
+    </p>
+  `;
+  await withRetry(() => getResend().emails.send({
+    from: "Truzot <hello@truzot.com>",
+    to: email,
+    subject: `Scanning ${safeUrl} — your WCAG report is on the way`,
+    html: adaEmailTemplate("Your ADA scan request was received — report within 24 hours.", "Scan request received", content),
+  }));
+}
+
+// Internal notification so a human actually runs the scan. Goes to the same
+// inbox that sends mail, so it can't be missed.
+export async function sendAdaScanNotificationEmail(storeUrl: string, email: string) {
+  const safeUrl = storeUrl.replace(/[<>&"]/g, "");
+  const safeEmail = email.replace(/[<>&"]/g, "");
+  const content = `
+    <h1 style="margin: 0 0 16px; font-size: 22px; font-weight: 800; color: #FAFAFA;">New ADA scan request</h1>
+    <p style="margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: #A1A1AA;">
+      <strong style="color: #FAFAFA;">Store:</strong> ${safeUrl}<br/>
+      <strong style="color: #FAFAFA;">Email:</strong> ${safeEmail}
+    </p>
+    <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #71717A;">
+      Run the scanner, publish the report, then send the lead the link before the 24h window closes.
+    </p>
+  `;
+  await withRetry(() => getResend().emails.send({
+    from: "Truzot <hello@truzot.com>",
+    to: "hello@truzot.com",
+    subject: `ADA scan request: ${safeUrl}`,
+    html: adaEmailTemplate("New free-scan request from truzot.com.", "New scan request", content),
+  }));
+}

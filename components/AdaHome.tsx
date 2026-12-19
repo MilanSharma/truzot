@@ -252,7 +252,7 @@ export default function AdaHome() {
                   <li>· Can't fix keyboard traps in cart drawers</li>
                   <li>· Can't add semantic labels to your forms</li>
                   <li>· Discredited by FTC; plaintiffs test for it</li>
-                  <li>· $39–99/mo for false confidence</li>
+                  <li>· $49–479/mo for false confidence</li>
                 </ul>
               </div>
               <div className="border border-[#65a30d]/40 rounded-xl p-6 bg-[#141414]">
@@ -302,6 +302,16 @@ export default function AdaHome() {
               and the audit trail that documents it all.
             </p>
             <AdaPreviewTabs />
+            <p className="text-center text-sm mt-8">
+              <a
+                className="text-[#a3e635] underline hover:text-[#d9f99d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded"
+                href="https://truzot.com/ada-report/parachutehome-com.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                See a real scan report (285 issues found on a live store) →
+              </a>
+            </p>
           </div>
         </section>
 
@@ -462,6 +472,18 @@ export default function AdaHome() {
           </div>
         </div>
       </footer>
+
+      {/* Sticky mobile CTA - the form is far above the fold on small screens */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#27272a] bg-[#0a0a0a]/95 backdrop-blur px-4 py-3">
+        <a
+          href="#get-scan"
+          className="block text-center bg-[#a3e635] text-[#0a0a0a] font-semibold py-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635]"
+        >
+          Get a free ADA scan
+        </a>
+      </div>
+      {/* Spacer so the sticky bar never covers footer content */}
+      <div aria-hidden="true" className="md:hidden h-16" />
     </div>
   );
 }

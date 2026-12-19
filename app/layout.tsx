@@ -37,22 +37,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Truzot Data — Resilience & Failure Benchmarks for Agentic AI",
+    default: "Truzot — ADA Compliance & WCAG Remediation for E-Commerce",
     template: "%s — Truzot",
   },
   description:
-    "Enterprise synthetic API failure and recovery trajectories for fine-tuning and evaluating autonomous tool-calling resilience. 100% schema-validated.",
+    "Real WCAG 2.2 AA code remediation, conformance evidence logs, and ongoing protection for Shopify and WooCommerce stores facing ADA Title III lawsuits.",
   keywords: [
-    "synthetic training data",
-    "AI training data",
-    "JSONL datasets",
-    "fine-tuning data",
-    "agentic AI",
-    "error recovery datasets",
-    "machine learning data",
-    "synthetic data generation",
-    "API failure trajectories",
-    "tool calling resilience",
+    "ADA compliance",
+    "WCAG 2.2 AA",
+    "website accessibility",
+    "Shopify accessibility",
+    "WooCommerce accessibility",
+    "ADA lawsuit",
+    "accessibility remediation",
+    "conformance evidence",
+    "e-commerce accessibility",
+    "Section 508",
   ],
   authors: [{ name: "Truzot" }],
   creator: "Truzot",
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
     canonical: SITE_CONFIG.url,
   },
   openGraph: {
-    title: "Truzot Data — Resilience & Failure Benchmarks for Agentic AI",
+    title: "Truzot — ADA Compliance & WCAG Remediation for E-Commerce",
     description:
-      "Enterprise synthetic API failure and recovery trajectories for fine-tuning and evaluating autonomous tool-calling resilience. 100% schema-validated.",
+      "Real WCAG 2.2 AA code remediation + conformance evidence for Shopify and WooCommerce. Free scan, fixed-price audit, protection from $299/mo.",
     url: SITE_CONFIG.url,
     siteName: "Truzot",
     images: [
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
         url: SITE_CONFIG.ogImage,
         width: 1200,
         height: 630,
-        alt: "Truzot Synthetic Training Data",
+        alt: "Truzot ADA Compliance",
       },
     ],
     locale: "en_US",
@@ -83,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Truzot Data — Resilience & Failure Benchmarks for Agentic AI",
+    title: "Truzot — ADA Compliance & WCAG Remediation for E-Commerce",
     description:
-      "Enterprise synthetic API failure and recovery trajectories for fine-tuning and evaluating autonomous tool-calling resilience. 100% schema-validated.",
+      "Real WCAG 2.2 AA code remediation + conformance evidence for Shopify and WooCommerce. Free scan, fixed-price audit, protection from $299/mo.",
     images: [SITE_CONFIG.ogImage],
   },
   category: "technology",
