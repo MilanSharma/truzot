@@ -198,10 +198,14 @@ export default function AdaHome() {
           <h1 id="hero-heading" className="text-4xl sm:text-6xl font-bold tracking-tight mb-6 max-w-4xl mx-auto leading-tight">
             ADA lawsuits are piling up. Your overlay widget won't save you.
           </h1>
-          <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto mb-4 leading-relaxed">
             We scan your store like a plaintiff's expert does, fix the actual
             theme code — not an overlay script — and keep a dated conformance
             log that courts weigh documented, ongoing remediation for.
+          </p>
+          <p className="text-sm text-[#a1a1aa] max-w-2xl mx-auto mb-10">
+            Free scan, report in 24h · $497 flat audit · ~3% of the $15–25k it
+            costs to defend a single demand letter
           </p>
           <div id="get-scan" className="scroll-mt-24">
             <AdaScanForm />

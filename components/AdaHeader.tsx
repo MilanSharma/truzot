@@ -7,6 +7,7 @@ const LINKS = [
   { label: "How it works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
+  { label: "Guide", href: "/blog/ada-website-compliance-shopify-stores-guide" },
 ];
 
 export default function AdaHeader() {
