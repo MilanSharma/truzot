@@ -4,7 +4,7 @@ import * as Sentry from "@sentry/nextjs";
 import { waitUntil } from "@vercel/functions";
 import { trainModel } from "@/lib/ai/fal-client";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { sendOrderConfirmationEmail } from "@/lib/email";
+import { sendOrderConfirmationEmail, sendAdaSaleAlertEmail } from "@/lib/email";
 import { PLANS } from "@/lib/plans";
 import { storeWebhookEvent } from "@/lib/webhook-store";
 import { createLogger } from "@/lib/logger";
@@ -197,6 +197,39 @@ export const POST = withContext(async (req: Request) => {
  if (event.type === "checkout.session.completed") {
  const session = event.data.object as Stripe.Checkout.Session;
  const { orderId, plan, email, userId } = session.metadata ?? {};
+
+ // Payment-link purchases (ADA audit/protection/managed, plus legacy
+ // dataset links) carry no orderId - there's no `orders` row to update.
+ // Alert a human instead of 400ing; client_reference_id carries the
+ // store slug when the buyer came from a scan report.
+ if (!orderId && session.payment_link) {
+   const ref = session.client_reference_id || "";
+   const amount = session.amount_total ?? 0;
+   const currency = (session.currency || "usd").toUpperCase();
+   const buyerEmail = session.customer_details?.email || session.customer_email || "";
+   log.info({ sessionId: session.id, ref, amount, currency }, "payment-link sale");
+   waitUntil(
+     sendAdaSaleAlertEmail({
+       amountCents: amount,
+       currency,
+       buyerEmail,
+       clientReferenceId: ref || (session.payment_link as string),
+       paymentLink: session.payment_link as string,
+       sessionId: session.id,
+       mode: session.mode || "payment",
+     }).catch((err) => log.error({ err, sessionId: session.id }, "sale alert email failed")),
+   );
+   if (event.id) {
+     await supabaseAdmin
+       .from("webhook_events")
+       .update({ status: "processed" })
+       .eq("event_id", event.id)
+       .eq("source", "stripe")
+       .eq("status", "received");
+   }
+   return NextResponse.json({ received: true });
+ }
+
  if (!orderId)
  return NextResponse.json({ error: "Missing metadata" }, { status: 400 });
 

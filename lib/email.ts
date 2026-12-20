@@ -429,3 +429,38 @@ export async function sendAdaScanNotificationEmail(storeUrl: string, email: stri
     html: adaEmailTemplate("New free-scan request from truzot.com.", "New scan request", content),
   }));
 }
+
+// Sale alert for ADA payment-link purchases (audit/protection/managed).
+// These Checkout Sessions carry no orderId - they come from Stripe Payment
+// Links shared in scan reports and on the homepage, so the webhook needs a
+// separate path that just notifies a human instead of touching `orders`.
+export async function sendAdaSaleAlertEmail(details: {
+  amountCents: number;
+  currency: string;
+  buyerEmail: string;
+  clientReferenceId: string;
+  paymentLink: string;
+  sessionId: string;
+  mode: string;
+}) {
+  const money = `$${(details.amountCents / 100).toFixed(2)} ${details.currency.toUpperCase()}`;
+  const safeRef = (details.clientReferenceId || "direct/site").replace(/[<>&"]/g, "");
+  const safeEmail = details.buyerEmail.replace(/[<>&"]/g, "");
+  const content = `
+    <h1 style="margin: 0 0 16px; font-size: 22px; font-weight: 800; color: #FAFAFA;">New ADA sale — ${money}</h1>
+    <p style="margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: #A1A1AA;">
+      <strong style="color: #FAFAFA;">Buyer:</strong> ${safeEmail || "(guest checkout)"}<br/>
+      <strong style="color: #FAFAFA;">Lead ref:</strong> ${safeRef}<br/>
+      <strong style="color: #FAFAFA;">Mode:</strong> ${details.mode} &middot; session ${details.sessionId.slice(-12)}
+    </p>
+    <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #71717A;">
+      Find the matching scan report at truzot.com/ada-report/&lt;ref&gt;.html, then start remediation. If ref is "direct/site" the buyer came from truzot.com pricing.
+    </p>
+  `;
+  await withRetry(() => getResend().emails.send({
+    from: "Truzot <hello@truzot.com>",
+    to: "hello@truzot.com",
+    subject: `ADA sale: ${money} — ${safeRef}`,
+    html: adaEmailTemplate(`Payment-link purchase: ${money}.`, "New ADA sale", content),
+  }));
+}
