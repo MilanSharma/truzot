@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset=utf-8>
+<meta name="robots" content="noindex, nofollow">
+<title>Accessibility scan - Harry&amp;#x27;s</title><style>
+body{font-family:system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.critical td{background:#fee2e2}.serious td{background:#fef3c7}
+.moderate td{background:#fef9c3}.minor td{background:#f0fdf4}
+h1{font-size:1.6rem} .meta{color:#666;font-size:.9rem}
+.notice{background:#fef9c3;border:1px solid #fde68a;padding:.75rem 1rem;
+border-radius:.5rem;font-size:.85rem;margin:1rem 0}
+.summary{background:#f0fdf4;border:1px solid #bbf7d0;padding:1rem 1.25rem;
+border-radius:.5rem;margin:1rem 0}
+.cta{display:inline-block;background:#65a30d;color:#fff;padding:.7rem 1.4rem;
+border-radius:.5rem;text-decoration:none;font-weight:600;margin:.5rem 0}
+.brand{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #ddd;
+font-size:.8rem;color:#888}
+</style></head><body>
+<h1>Accessibility scan - Harry&#x27;s</h1>
+<p class=meta>
+Harry&#x27;s - https://www.harrys.com &middot;
+Prepared by <b>Truzot Accessibility</b> &middot; 2026-12-20 &middot;
+<a href="mailto:hello@truzot.com?subject=ADA%20scan%20follow-up">hello@truzot.com</a>
+</p>
+<div class=summary>
+<b>What we found:</b> 20 WCAG 2.2 violation
+instances across 5 pages
+(1 failed to load).
+Top issues: nested interactive (11); color-contrast failures (3); unlabeled buttons (2).
+For a screen-reader shopper, issues like missing alt text and unlabeled
+buttons mean product names and prices may be announced as "image" or skipped
+entirely.
+</div>
+<div class=notice>Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage. Counts are violation
+<b>instances across 5 pages</b> - the same site-wide issue
+(e.g. a header contrast bug) is counted once per page it appears on. The
+table shows up to 5 example elements per rule; the Violations by rule table
+above shows the true total per rule.</div>
+<p class=meta>
+Scanned: 2026-12-20T15:05:38.660216+00:00 UTC &middot;
+Scanner: truzot-ada-scan 1.0.0 &middot;
+axe-core: 4.10.2 &middot;
+Viewport: 1366x900 &middot; Locale: en-US
+</p>
+<p class=meta>6 pages attempted -
+overlays detected: none</p>
+<h2>Violations by rule</h2>
+<table><tr><th>Rule</th><th>Total instances</th></tr>
+<tr><td><code>nested-interactive</code></td><td>11</td></tr><tr><td><code>color-contrast</code></td><td>3</td></tr><tr><td><code>button-name</code></td><td>2</td></tr><tr><td><code>html-has-lang</code></td><td>1</td></tr><tr><td><code>image-alt</code></td><td>1</td></tr><tr><td><code>link-name</code></td><td>1</td></tr><tr><td><code>aria-valid-attr-value</code></td><td>1</td></tr>
+</table>
+<h2>Example elements (first 5 per rule)</h2>
+<table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
+<tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.css-t25dhe &gt; a:nth-child(1)</code></td><td>https://www.harrys.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.css-t25dhe &gt; a:nth-child(2)</code></td><td>https://www.harrys.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.css-t25dhe &gt; a:nth-child(3)</code></td><td>https://www.harrys.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>html-has-lang</code></td><td>Ensure every HTML document has a lang attribute</td><td><code>html</code></td><td>https://www.harrys.com/search?q=a</td></tr><tr class='critical'><td>critical</td><td><code>image-alt</code></td><td>Ensure &lt;img&gt; elements have alternative text or a role of none or presentation</td><td><code>.css-by91os</code></td><td>https://www.harrys.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>#logo</code></td><td>https://www.harrys.com/search?q=a</td></tr><tr class='critical'><td>critical</td><td><code>aria-valid-attr-value</code></td><td>Ensure all ARIA attributes have valid values</td><td><code>#_R_mqe5r34l5_-input</code></td><td>https://www.harrys.com/en/products/harrys-cologne?variant=67876281647410</td></tr><tr class='critical'><td>critical</td><td><code>button-name</code></td><td>Ensure buttons have discernible text</td><td><code>.h-12.w-12.aspect-square:nth-child(10)</code></td><td>https://www.harrys.com/en/products/harrys-cologne?variant=67876281647410</td></tr><tr class='critical'><td>critical</td><td><code>button-name</code></td><td>Ensure buttons have discernible text</td><td><code>.before\:block</code></td><td>https://www.harrys.com/en/products/harrys-cologne?variant=67876281647410</td></tr><tr class='serious'><td>serious</td><td><code>nested-interactive</code></td><td>Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problem</td><td><code>#_R_akqe5r34l5_-item-0</code></td><td>https://www.harrys.com/en/products/harrys-cologne?variant=67876281647410</td></tr><tr class='serious'><td>serious</td><td><code>nested-interactive</code></td><td>Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problem</td><td><code>#_R_akqe5r34l5_-item-1</code></td><td>https://www.harrys.com/en/products/harrys-cologne?variant=67876281647410</td></tr><tr class='serious'><td>serious</td><td><code>nested-interactive</code></td><td>Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problem</td><td><code>#_R_akqe5r34l5_-item-2</code></td><td>https://www.harrys.com/en/products/harrys-cologne?variant=67876281647410</td></tr><tr class='serious'><td>serious</td><td><code>nested-interactive</code></td><td>Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problem</td><td><code>#_R_akqe5r34l5_-item-3</code></td><td>https://www.harrys.com/en/products/harrys-cologne?variant=67876281647410</td></tr><tr class='serious'><td>serious</td><td><code>nested-interactive</code></td><td>Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problem</td><td><code>#_R_akqe5r34l5_-item-4</code></td><td>https://www.harrys.com/en/products/harrys-cologne?variant=67876281647410</td></tr>
+</table>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02?client_reference_id=harrys-com">Fix my site — $497 flat</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03?client_reference_id=harrys-com" style="background:#27272a;color:#a3e635">Protect my site — $299/mo</a>
+<a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
+<div class=brand>
+Truzot Accessibility - WCAG 2.2 AA code remediation for Shopify &amp;
+WooCommerce. This automated report covers ~30-50% of WCAG criteria; a full
+audit includes manual keyboard and screen-reader testing. We are engineers,
+not lawyers - this is not legal advice.
+</div>
+</body></html>

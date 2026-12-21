@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset=utf-8>
+<meta name="robots" content="noindex, nofollow">
+<title>Accessibility scan - Pastreez</title><style>
+body{font-family:system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.critical td{background:#fee2e2}.serious td{background:#fef3c7}
+.moderate td{background:#fef9c3}.minor td{background:#f0fdf4}
+h1{font-size:1.6rem} .meta{color:#666;font-size:.9rem}
+.notice{background:#fef9c3;border:1px solid #fde68a;padding:.75rem 1rem;
+border-radius:.5rem;font-size:.85rem;margin:1rem 0}
+.summary{background:#f0fdf4;border:1px solid #bbf7d0;padding:1rem 1.25rem;
+border-radius:.5rem;margin:1rem 0}
+.cta{display:inline-block;background:#65a30d;color:#fff;padding:.7rem 1.4rem;
+border-radius:.5rem;text-decoration:none;font-weight:600;margin:.5rem 0}
+.brand{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #ddd;
+font-size:.8rem;color:#888}
+</style></head><body>
+<h1>Accessibility scan - Pastreez</h1>
+<p class=meta>
+Pastreez - https://pastreez.com &middot;
+Prepared by <b>Truzot Accessibility</b> &middot; 2026-12-20 &middot;
+<a href="mailto:hello@truzot.com?subject=ADA%20scan%20follow-up">hello@truzot.com</a>
+</p>
+<div class=summary>
+<b>What we found:</b> 44 WCAG 2.2 violation
+instances across 5 pages
+(1 failed to load).
+Top issues: color-contrast failures (23); unlabeled links (18); unlabeled buttons (1).
+For a screen-reader shopper, issues like missing alt text and unlabeled
+buttons mean product names and prices may be announced as "image" or skipped
+entirely.
+</div>
+<div class=notice>Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage. Counts are violation
+<b>instances across 5 pages</b> - the same site-wide issue
+(e.g. a header contrast bug) is counted once per page it appears on. The
+table shows up to 5 example elements per rule; the Violations by rule table
+above shows the true total per rule.</div>
+<p class=meta>
+Scanned: 2026-12-20T14:49:45.026327+00:00 UTC &middot;
+Scanner: truzot-ada-scan 1.0.0 &middot;
+axe-core: 4.10.2 &middot;
+Viewport: 1366x900 &middot; Locale: en-US
+</p>
+<p class=meta>6 pages attempted -
+overlays detected: none</p>
+<h2>Violations by rule</h2>
+<table><tr><th>Rule</th><th>Total instances</th></tr>
+<tr><td><code>color-contrast</code></td><td>23</td></tr><tr><td><code>link-name</code></td><td>18</td></tr><tr><td><code>button-name</code></td><td>1</td></tr><tr><td><code>target-size</code></td><td>1</td></tr><tr><td><code>aria-hidden-focus</code></td><td>1</td></tr>
+</table>
+<h2>Example elements (first 5 per rule)</h2>
+<table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
+<tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>button</code></td><td>https://pastreez.com/</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.btns &gt; ul &gt; li:nth-child(1) &gt; a[href$=&quot;pastreez-faq&quot;]</code></td><td>https://pastreez.com/</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>a[href$=&quot;login&quot;]</code></td><td>https://pastreez.com/</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.play__btn &gt; a</code></td><td>https://pastreez.com/</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>a[data-variant-id=&quot;13336307695639&quot;]</code></td><td>https://pastreez.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>a[data-variant-id=&quot;13336307695639&quot;] &gt; span</code></td><td>https://pastreez.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>a[data-variant-id=&quot;13336307695639&quot;] &gt; span &gt; span</code></td><td>https://pastreez.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>a[data-variant-id=&quot;13336354619415&quot;]</code></td><td>https://pastreez.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>a[data-variant-id=&quot;13336354619415&quot;] &gt; span</code></td><td>https://pastreez.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.btns &gt; ul &gt; li:nth-child(1) &gt; a[href$=&quot;pastreez-faq&quot;]</code></td><td>https://pastreez.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>a[href$=&quot;login&quot;]</code></td><td>https://pastreez.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.cart__footer_1</code></td><td>https://pastreez.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.btns &gt; ul &gt; li:nth-child(1) &gt; a[href$=&quot;pastreez-faq&quot;]</code></td><td>https://pastreez.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>a[href$=&quot;login&quot;]</code></td><td>https://pastreez.com/cart</td></tr><tr class='critical'><td>critical</td><td><code>button-name</code></td><td>Ensure buttons have discernible text</td><td><code>button</code></td><td>https://pastreez.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>a[href=&quot;?author=anthony-rd&quot;]</code></td><td>https://pastreez.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.author &gt; p</code></td><td>https://pastreez.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.btns &gt; ul &gt; li:nth-child(1) &gt; a[href$=&quot;pastreez-faq&quot;]</code></td><td>https://pastreez.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>a[href$=&quot;login&quot;]</code></td><td>https://pastreez.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.elem:nth-child(5) &gt; .media</code></td><td>https://pastreez.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>button</code></td><td>https://pastreez.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>aria-hidden-focus</code></td><td>Ensure aria-hidden elements are not focusable nor contain focusable elements</td><td><code>.video-block[data-slick-index=&quot;3&quot;][aria-hidden=&quot;true&quot;]</code></td><td>https://pastreez.com/products/christmas-holiday-gift-box-24-handcrafted-french-macarons</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>a[data-variant-id=&quot;51256712331483&quot;]</code></td><td>https://pastreez.com/products/christmas-holiday-gift-box-24-handcrafted-french-macarons</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>a[data-variant-id=&quot;51256712331483&quot;] &gt; span</code></td><td>https://pastreez.com/products/christmas-holiday-gift-box-24-handcrafted-french-macarons</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.btns &gt; ul &gt; li:nth-child(1) &gt; a[href$=&quot;pastreez-faq&quot;]</code></td><td>https://pastreez.com/products/christmas-holiday-gift-box-24-handcrafted-french-macarons</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>a[href$=&quot;login&quot;]</code></td><td>https://pastreez.com/products/christmas-holiday-gift-box-24-handcrafted-french-macarons</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.prev[href=&quot;#&quot;]</code></td><td>https://pastreez.com/products/christmas-holiday-gift-box-24-handcrafted-french-macarons</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.slick-active[data-slick-index=&quot;-1&quot;][aria-hidden=&quot;false&quot;] &gt; .elem &gt; a[href=&quot;#&quot;]</code></td><td>https://pastreez.com/products/christmas-holiday-gift-box-24-handcrafted-french-macarons</td></tr><tr class='serious'><td>serious</td><td><code>link-name</code></td><td>Ensure links have discernible text</td><td><code>.slick-center.slick-current[data-slick-index=&quot;0&quot;] &gt; .elem &gt; a[href=&quot;#&quot;]</code></td><td>https://pastreez.com/products/christmas-holiday-gift-box-24-handcrafted-french-macarons</td></tr>
+</table>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02?client_reference_id=pastreez-com">Fix my site — $497 flat</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03?client_reference_id=pastreez-com" style="background:#27272a;color:#a3e635">Protect my site — $299/mo</a>
+<a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
+<div class=brand>
+Truzot Accessibility - WCAG 2.2 AA code remediation for Shopify &amp;
+WooCommerce. This automated report covers ~30-50% of WCAG criteria; a full
+audit includes manual keyboard and screen-reader testing. We are engineers,
+not lawyers - this is not legal advice.
+</div>
+</body></html>
