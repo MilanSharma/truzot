@@ -33,8 +33,34 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Enter a valid store URL (e.g. yourstore.com)" }, { status: 400 });
     }
 
+    const normalizedUrl = url.startsWith("http") ? url : `https://${url}`;
+
+    // Abuse guard: every accepted submission sends email to the submitted
+    // address, so an unthrottled endpoint is an email-bombing vector against
+    // arbitrary victims (and burns our sender reputation). Cap at 3 requests
+    // per address per 24h and silently dedupe repeat submissions for the
+    // same store. Fail open on query errors - never block a real signup.
+    try {
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const { data: recent, error: guardErr } = await supabaseAdmin
+        .from("ada_scan_requests")
+        .select("store_url")
+        .eq("email", email)
+        .gte("created_at", since)
+        .limit(20);
+      if (!guardErr && recent) {
+        const isDuplicate = recent.some((r) => r.store_url === normalizedUrl);
+        if (isDuplicate || recent.length >= 3) {
+          log.warn(`ada-scan throttled: ${email}`);
+          return NextResponse.json({ success: true });
+        }
+      }
+    } catch (e) {
+      log.error(`rate-limit check failed: ${String(e)}`);
+    }
+
     const { error } = await supabaseAdmin.from("ada_scan_requests").insert({
-      store_url: url.startsWith("http") ? url : `https://${url}`,
+      store_url: normalizedUrl,
       email,
       source: String(body.source ?? "ada_landing").slice(0, 50),
     });
@@ -45,7 +71,6 @@ export async function POST(request: NextRequest) {
 
     // Acknowledge the merchant and notify us so the scan actually gets run.
     // Email failure must never fail the request - the row is already saved.
-    const normalizedUrl = url.startsWith("http") ? url : `https://${url}`;
     try {
       await Promise.all([
         sendAdaScanAckEmail(email, normalizedUrl),
