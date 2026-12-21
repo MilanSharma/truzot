@@ -1,0 +1,58 @@
+---
+title: "Shopify Accessibility Requirements: The WCAG 2.2 Checklist Every Store Owner Needs"
+date: "December 21, 2026"
+readTime: "7 min read"
+excerpt: "Shopify's theme requirements only cover a fraction of WCAG success criteria. Here's the practical checklist for store owners — and the five issues that drive most lawsuit claims."
+author: "Truzot Team"
+image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=630&fit=crop"
+---
+
+Shopify handles a lot — checkout, hosting, CDN, basic SEO. What it does **not** handle is accessibility. Shopify's own theme requirements cover roughly 16–22% of WCAG success criteria, which means even a well-built store starts with gaps. And with ADA web accessibility lawsuits up 27% year over year (3,117 federal filings in 2025, per Seyfarth Shaw), "Shopify will take care of it" is no longer a defense.
+
+Here's what Shopify store owners actually need to know.
+
+## What the law requires
+
+There is no separate "Shopify accessibility law." The requirements come from:
+
+- **ADA Title III** (US): your store is a "place of public accommodation." Courts have consistently held this includes websites and apps. There's no formal WCAG statute, but WCAG 2.1/2.2 AA is the de facto standard plaintiffs' experts use.
+- **European Accessibility Act** (EU): since June 28, 2025, any e-commerce site selling to EU consumers must meet EN 301 549 / WCAG 2.1 AA — regardless of where the business is based. Microenterprises (under 10 employees) are exempt for services, but any store above that threshold selling into the EU is in scope.
+- **State laws**: California's Unruh Act and New York's Human Rights Law allow private lawsuits with statutory damages — which is why CA and NY generate the most filings.
+
+## The five issues that drive most claims
+
+Based on automated scans of thousands of Shopify stores, these rules account for the majority of violations:
+
+1. **Missing alt text on product images** — screen readers announce "image" instead of the product name. This is the single most common violation and the easiest for a plaintiff to demonstrate.
+2. **Insufficient color contrast** — prices, sale badges, and body text below the 4.5:1 ratio WCAG requires.
+3. **Unlabeled form fields and buttons** — search boxes, quantity selectors, and icon-only buttons with no accessible name.
+4. **Keyboard traps and missing focus states** — shoppers who can't use a mouse literally cannot complete a purchase.
+5. **Missing document language and page structure** — no `lang` attribute, skipped heading levels, no skip-to-content link.
+
+## Why accessibility overlays aren't enough
+
+Widgets like accessiBe, UserWay, and EqualWeb inject a toolbar that lets visitors adjust font size or contrast. They don't change your underlying code. Courts have seen through this: the FTC fined accessiBe $1 million in 2025 for deceptive claims that its widget achieved ADA compliance, and plaintiffs' lawyers routinely argue overlays don't remediate the actual barriers. If your site relies on an overlay alone, you're carrying the same legal risk as having nothing — plus a monthly bill.
+
+## What real remediation looks like for Shopify
+
+The durable fix is code-level:
+
+- Alt text added at the template level (so every product image inherits it, with AI-generated drafts reviewed by you)
+- Theme CSS corrected for contrast ratios
+- ARIA labels on interactive elements in your theme and key apps
+- Keyboard navigation tested through the full cart and checkout flow
+- Ongoing monitoring, because every theme update and new app can reintroduce violations
+
+This is exactly what our [free ADA scan](/) does: we run the same WCAG 2.2 checks plaintiffs' experts run, across your homepage, collection pages, product pages, cart, and search — and deliver a plain-English report with the specific elements that fail.
+
+## The business case, in numbers
+
+- Average ADA demand-letter settlement for a small business: **$5,000–$25,000** (before legal fees)
+- Defense costs if it goes to court: **$15,000–$25,000+**
+- A professional WCAG audit and remediation for a Shopify store typically runs a few hundred to a few thousand dollars — roughly 3–10% of a single settlement
+
+One demand letter costs more than fixing the problem permanently.
+
+## Next step
+
+Run the free scan on your store — it takes under a minute and the report is yours whether or not you work with us. If you want the fixes handled at code level, our [audit is $497 flat](/#pricing) and includes the remediation plan your developer (or ours) can execute directly.
