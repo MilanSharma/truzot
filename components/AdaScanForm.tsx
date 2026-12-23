@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { gaEvent } from "@/components/GoogleAds";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -32,6 +33,7 @@ export default function AdaScanForm() {
         return;
       }
       setStatus("success");
+      gaEvent("generate_lead", { method: "ada_scan_form", source: "ada_landing" });
     } catch {
       setStatus("error");
       setMessage("Network error - email hello@truzot.com and we'll scan it manually.");

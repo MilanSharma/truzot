@@ -7,6 +7,7 @@ import Script from "next/script";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { ToastProvider } from "@/components/Toast";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import GoogleAds from "@/components/GoogleAds";
 import {
   OrganizationSchema,
   WebSiteSchema,
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <ToastProvider>
               {children}
               <Analytics />
+              <GoogleAds />
             </ToastProvider>
           </PostHogProvider>
         </ThemeProvider>
