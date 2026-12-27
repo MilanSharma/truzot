@@ -14,6 +14,20 @@ border-radius:.5rem;font-size:.85rem;margin:1rem 0}
 border-radius:.5rem;margin:1rem 0}
 .cta{display:inline-block;background:#65a30d;color:#fff;padding:.7rem 1.4rem;
 border-radius:.5rem;text-decoration:none;font-weight:600;margin:.5rem 0}
+.cta-top{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:.6rem;
+padding:.9rem 1.1rem;margin:1rem 0}
+.cta-top p{margin:.15rem 0}
+.steps{display:flex;gap:.75rem;flex-wrap:wrap;margin:.75rem 0}
+.step{flex:1;min-width:140px;background:#fafafa;border:1px solid #e5e5e5;
+border-radius:.5rem;padding:.6rem .8rem;font-size:.82rem}
+.step b{display:block;font-size:.85rem;margin-bottom:.15rem}
+.sued-banner{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;
+border-radius:.6rem;padding:.8rem 1rem;font-size:.88rem;margin:1rem 0}
+.stickybar{position:fixed;left:0;right:0;bottom:0;background:#fff;
+border-top:1px solid #ddd;padding:.6rem 1rem;text-align:center;
+font-size:.85rem;z-index:99;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.stickybar a{display:inline-block;background:#65a30d;color:#fff;padding:.5rem 1.1rem;
+border-radius:.4rem;text-decoration:none;font-weight:600;margin-left:.5rem}
 .brand{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #ddd;
 font-size:.8rem;color:#888}
 </style></head><body>
@@ -31,6 +45,21 @@ Top issues: undersized tap targets (28); focusable elements hidden from screen r
 For a screen-reader shopper, issues like missing alt text and unlabeled
 buttons mean product names and prices may be announced as "image" or skipped
 entirely.
+</div>
+<div class=cta-top>
+<p><b>Want the fix list?</b> The $497 flat audit maps every issue to your
+theme code and delivers a dated conformance log - the remediation record
+that matters if a complaint lands. Fixed price, no hourly billing.</p>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02?client_reference_id=forteseries-com">Get my fix list — $497</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03?client_reference_id=forteseries-com" style="background:#27272a;color:#a3e635">Protect ongoing — $299/mo</a></p>
+<p class=meta>$497 credited 100% toward Protection month 1 · full refund if the
+audit finds nothing to fix · founding customers: first 3 brands get the audit
+free for a logo + quote.</p>
+</div>
+<div class=steps>
+<div class=step><b>1 · Audit</b>$497 flat - we remediate on a duplicate preview theme, your live store is never touched.</div>
+<div class=step><b>2 · Fix list</b>Every violation mapped to the exact theme file and line, verified before publish.</div>
+<div class=step><b>3 · Conformance log</b>Dated remediation record + $299/mo Protection keeps new violations from creeping back.</div>
 </div>
 <div class=notice>Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage. Counts are violation
 <b>instances across 5 pages</b> - the same site-wide issue
@@ -53,8 +82,8 @@ overlays detected: none</p>
 <table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
 <tr class='serious'><td>serious</td><td><code>aria-hidden-focus</code></td><td>Ensure aria-hidden elements are not focusable nor contain focusable elements</td><td><code>.h304[data-n=&quot;photo · ig 24 (forteseries)&quot;][role=&quot;link&quot;]:nth-child(8)</code></td><td>https://forteseries.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-hidden-focus</code></td><td>Ensure aria-hidden elements are not focusable nor contain focusable elements</td><td><code>.h306[data-n=&quot;photo · ig 49&quot;][role=&quot;link&quot;]:nth-child(9)</code></td><td>https://forteseries.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-hidden-focus</code></td><td>Ensure aria-hidden elements are not focusable nor contain focusable elements</td><td><code>.h308[role=&quot;link&quot;][aria-hidden=&quot;true&quot;]</code></td><td>https://forteseries.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-hidden-focus</code></td><td>Ensure aria-hidden elements are not focusable nor contain focusable elements</td><td><code>.h309[data-n=&quot;photo · ig 61&quot;][role=&quot;link&quot;]:nth-child(11)</code></td><td>https://forteseries.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-hidden-focus</code></td><td>Ensure aria-hidden elements are not focusable nor contain focusable elements</td><td><code>.h310[data-n=&quot;photo · ig 66&quot;][role=&quot;link&quot;]:nth-child(12)</code></td><td>https://forteseries.com/</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>.fv5-search__btn</code></td><td>https://forteseries.com/</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>.fv5-search__btn</code></td><td>https://forteseries.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>aria-command-name</code></td><td>Ensure every ARIA button, link and menuitem has an accessible name</td><td><code>.slidecarthq-overlay</code></td><td>https://forteseries.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.empty &gt; p</code></td><td>https://forteseries.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>.fv5-search__btn</code></td><td>https://forteseries.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.sale-box.aos-animate[data-aos=&quot;fade&quot;]</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>#product-item--template--25007630745817__main-8210701811929 &gt; .product-informati</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>#product-item--template--25007630745817__main-8210701811929 &gt; .product-informati</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.product-link[aria-label=&quot;Essential Shower Duo&quot;] &gt; .product-item__price__holder </code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>.product-link[aria-label=&quot;Texture Perfect Duo kit&quot;] &gt; .product-item__price__hold</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>.fv5-search__btn</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>span[data-score=&quot;4.24&quot;]</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>div[data-number-of-reviews=&quot;429&quot;] &gt; .jdgm-prev-badge__stars[data-score=&quot;4.39&quot;][a</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>div[data-number-of-reviews=&quot;98&quot;] &gt; .jdgm-prev-badge__stars[data-score=&quot;4.46&quot;][ar</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>span[data-score=&quot;4.19&quot;]</code></td><td>https://forteseries.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>color-contrast</code></td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td><code>s</code></td><td>https://forteseries.com/products/chrome-clay</td></tr><tr class='serious'><td>serious</td><td><code>target-size</code></td><td>Ensure touch targets have sufficient size and space</td><td><code>.fv5-search__btn</code></td><td>https://forteseries.com/products/chrome-clay</td></tr>
 </table>
-<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02?client_reference_id=forteseries-com">Fix my site — $497 flat</a>
-<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03?client_reference_id=forteseries-com" style="background:#27272a;color:#a3e635">Protect my site — $299/mo</a>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02?client_reference_id=forteseries-com">Get my fix list — $497</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03?client_reference_id=forteseries-com" style="background:#27272a;color:#a3e635">Protect ongoing — $299/mo</a>
 <a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
 <p class=meta>Was this report forwarded to you? Run the same free scan on
 your own store - <a href="https://truzot.com/#get-scan">truzot.com</a> -

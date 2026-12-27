@@ -90,6 +90,7 @@ const PLANS = [
       "You or your developer can use the plan directly",
       "$497 credited toward Protection month 1 if you upgrade within 30 days",
       "Audit only — remediation is scoped as a fixed-price sprint",
+      "Founding customers: first 3 audits free for a logo + quote",
     ],
     cta: "Book an audit",
     href: STRIPE.audit,
@@ -234,6 +235,12 @@ export default function AdaHome() {
             <a className="underline hover:text-[#fafafa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href="https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million" target="_blank" rel="noopener noreferrer">FTC AccessiBe order</a>,{" "}
             industry overlay-tracking data. Defense cost is a commonly reported range.
           </p>
+          <div className="mx-auto max-w-4xl mt-8 rounded-xl border border-[#65a30d]/40 bg-[#141414] px-6 py-5 text-center">
+            <p className="text-sm text-[#a1a1aa] mb-2">What our own scanner sees across 400+ stores scanned to date:</p>
+            <p className="text-lg font-semibold text-[#fafafa]">
+              ~90 WCAG violations per store on average · 13,000+ critical-severity issues found · every one fixable at the theme level
+            </p>
+          </div>
         </section>
 
         {/* Why overlays fail */}
