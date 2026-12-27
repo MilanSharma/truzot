@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset=utf-8>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accessibility scan - Eriks Bike Shop Inc.</title><style>
+body{font-family:system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.critical td{background:#fee2e2}.serious td{background:#fef3c7}
+.moderate td{background:#fef9c3}.minor td{background:#f0fdf4}
+h1{font-size:1.6rem} .meta{color:#666;font-size:.9rem}
+.notice{background:#fef9c3;border:1px solid #fde68a;padding:.75rem 1rem;
+border-radius:.5rem;font-size:.85rem;margin:1rem 0}
+.summary{background:#f0fdf4;border:1px solid #bbf7d0;padding:1rem 1.25rem;
+border-radius:.5rem;margin:1rem 0}
+.cta{display:inline-block;background:#65a30d;color:#fff;padding:.7rem 1.4rem;
+border-radius:.5rem;text-decoration:none;font-weight:600;margin:.5rem 0}
+.brand{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #ddd;
+font-size:.8rem;color:#888}
+</style></head><body>
+<h1>Accessibility scan - Eriks Bike Shop Inc.</h1>
+<p class=meta>
+Eriks Bike Shop Inc. - https://eriksbikeshop.com &middot;
+Prepared by <b>Truzot Accessibility</b> &middot; 2026-12-27 &middot;
+<a href="mailto:hello@truzot.com?subject=ADA%20scan%20follow-up">hello@truzot.com</a>
+</p>
+<div class=summary>
+<b>What we found:</b> 100 WCAG 2.2 violation
+instances across 5 pages
+(1 failed to load).
+Top issues: aria prohibited attr (92); aria allowed attr (6); unlabeled dropdowns (2).
+For a screen-reader shopper, issues like missing alt text and unlabeled
+buttons mean product names and prices may be announced as "image" or skipped
+entirely.
+</div>
+<div class=notice>Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage. Counts are violation
+<b>instances across 5 pages</b> - the same site-wide issue
+(e.g. a header contrast bug) is counted once per page it appears on. The
+table shows up to 5 example elements per rule; the Violations by rule table
+above shows the true total per rule.</div>
+<p class=meta>
+Scanned: 2026-12-27T06:06:33.709877+00:00 UTC &middot;
+Scanner: truzot-ada-scan 1.0.0 &middot;
+axe-core: 4.10.2 &middot;
+Viewport: 1366x900 &middot; Locale: en-US
+</p>
+<p class=meta>6 pages attempted -
+overlays detected: userway</p>
+<h2>Violations by rule</h2>
+<table><tr><th>Rule</th><th>Total instances</th></tr>
+<tr><td><code>aria-prohibited-attr</code></td><td>92</td></tr><tr><td><code>aria-allowed-attr</code></td><td>6</td></tr><tr><td><code>select-name</code></td><td>2</td></tr>
+</table>
+<h2>Needs manual review</h2><p class=meta>axe-core could not automatically determine pass/fail for these rules - they are <b>not counted</b> in the violation totals above but may contain real issues. A paid audit covers them with manual keyboard and screen-reader testing.</p><table><tr><th>Rule</th><th>Impact</th><th>Description</th><th>Instances</th><th>Pages</th></tr><tr><td><code>color-contrast</code></td><td>serious</td><td>Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds</td><td class=num>101</td><td class=num>5</td></tr><tr><td><code>duplicate-id-aria</code></td><td>critical</td><td>Ensure every id attribute value used in ARIA and in labels is unique</td><td class=num>30</td><td class=num>5</td></tr><tr><td><code>target-size</code></td><td>serious</td><td>Ensure touch targets have sufficient size and space</td><td class=num>25</td><td class=num>5</td></tr></table>
+<h2>Example elements (first 5 per rule)</h2>
+<table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
+<tr class='critical'><td>critical</td><td><code>aria-allowed-attr</code></td><td>Ensure an element&#x27;s role supports its ARIA attributes</td><td><code>header &gt; constructor-predictive-search &gt; .constructor-search__form[action=&quot;/sear</code></td><td>https://eriksbikeshop.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.glide__slide--active.slideshow__slide.glide__slide &gt; .product-card-wrapper.bike</code></td><td>https://eriksbikeshop.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.slideshow__slide.glide__slide:nth-child(2) &gt; .product-card-wrapper.bike-card-wr</code></td><td>https://eriksbikeshop.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.slideshow__slide.glide__slide:nth-child(3) &gt; .product-card-wrapper.bike-card-wr</code></td><td>https://eriksbikeshop.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.slideshow__slide.glide__slide:nth-child(4) &gt; .product-card-wrapper.bike-card-wr</code></td><td>https://eriksbikeshop.com/</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.slideshow__slide.glide__slide:nth-child(5) &gt; .product-card-wrapper.bike-card-wr</code></td><td>https://eriksbikeshop.com/</td></tr><tr class='critical'><td>critical</td><td><code>aria-allowed-attr</code></td><td>Ensure an element&#x27;s role supports its ARIA attributes</td><td><code>header &gt; constructor-predictive-search &gt; .constructor-search__form[action=&quot;/sear</code></td><td>https://eriksbikeshop.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>wishlist-button[data-handle=&quot;gift-card&quot;]</code></td><td>https://eriksbikeshop.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;9364582531286&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;9305661046998&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;8960787939542&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/collections/all</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;9269409677526&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/collections/all</td></tr><tr class='critical'><td>critical</td><td><code>select-name</code></td><td>Ensure select element has an accessible name</td><td><code>.facet-filters &gt; .facet-filters__field &gt; .select &gt; select</code></td><td>https://eriksbikeshop.com/collections/all</td></tr><tr class='critical'><td>critical</td><td><code>aria-allowed-attr</code></td><td>Ensure an element&#x27;s role supports its ARIA attributes</td><td><code>header &gt; constructor-predictive-search &gt; .constructor-search__form[action=&quot;/sear</code></td><td>https://eriksbikeshop.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.glide__slide--active &gt; .card-wrapper.product-card-wrapper.underline-links-hover</code></td><td>https://eriksbikeshop.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.slideshow__slide.glide__slide:nth-child(2) &gt; .card-wrapper.product-card-wrapper</code></td><td>https://eriksbikeshop.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.slideshow__slide.glide__slide:nth-child(3) &gt; .card-wrapper.product-card-wrapper</code></td><td>https://eriksbikeshop.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.slideshow__slide.glide__slide:nth-child(4) &gt; .card-wrapper.product-card-wrapper</code></td><td>https://eriksbikeshop.com/cart</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>.slideshow__slide.glide__slide:nth-child(5) &gt; .card-wrapper.product-card-wrapper</code></td><td>https://eriksbikeshop.com/cart</td></tr><tr class='critical'><td>critical</td><td><code>aria-allowed-attr</code></td><td>Ensure an element&#x27;s role supports its ARIA attributes</td><td><code>header &gt; constructor-predictive-search &gt; .constructor-search__form[action=&quot;/sear</code></td><td>https://eriksbikeshop.com/search?q=a</td></tr><tr class='critical'><td>critical</td><td><code>aria-allowed-attr</code></td><td>Ensure an element&#x27;s role supports its ARIA attributes</td><td><code>#constructor-search-results</code></td><td>https://eriksbikeshop.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;9116014936278&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;9086756716758&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;9086756421846&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;8732678521046&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/search?q=a</td></tr><tr class='serious'><td>serious</td><td><code>aria-prohibited-attr</code></td><td>Ensure ARIA attributes are not prohibited for an element&#x27;s role</td><td><code>div[data-cnstrc-item-id=&quot;8778133799126&quot;] &gt; wishlist-button</code></td><td>https://eriksbikeshop.com/search?q=a</td></tr><tr class='critical'><td>critical</td><td><code>select-name</code></td><td>Ensure select element has an accessible name</td><td><code>.facet-filters &gt; .facet-filters__field &gt; .select &gt; select</code></td><td>https://eriksbikeshop.com/search?q=a</td></tr><tr class='critical'><td>critical</td><td><code>aria-allowed-attr</code></td><td>Ensure an element&#x27;s role supports its ARIA attributes</td><td><code>header &gt; constructor-predictive-search &gt; .constructor-search__form[action=&quot;/sear</code></td><td>https://eriksbikeshop.com/products/specialized-turbo-vado-2-40-electric-bike-pr5a27410</td></tr>
+</table>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02?client_reference_id=eriksbikeshop-com">Fix my site — $497 flat</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03?client_reference_id=eriksbikeshop-com" style="background:#27272a;color:#a3e635">Protect my site — $299/mo</a>
+<a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
+<p class=meta>Was this report forwarded to you? Run the same free scan on
+your own store - <a href="https://truzot.com/#get-scan">truzot.com</a> -
+plain-English WCAG report in 24h, no signup.</p>
+<div class=brand>
+Truzot Accessibility - WCAG 2.2 AA code remediation for Shopify &amp;
+WooCommerce. This automated report covers ~30-50% of WCAG criteria; a full
+audit includes manual keyboard and screen-reader testing. We are engineers,
+not lawyers - this is not legal advice.
+</div>
+</body></html>
