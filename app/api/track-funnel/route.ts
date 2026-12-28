@@ -17,6 +17,8 @@ const ALLOWED_EVENTS = new Set([
   "upload_step1_complete",
   "upload_checkout_clicked",
   "upload_checkout_failed",
+  "ada_report_view",
+  "ada_report_cta_click",
 ]);
 
 // Small, fixed set of non-identifying counters/flags. Anything else a client
@@ -27,6 +29,7 @@ const ALLOWED_METADATA_KEYS = new Set([
   "count",
   "plan",
   "fromFreePreview",
+  "slug",
 ]);
 
 export const POST = withContext(async (req: Request) => {
