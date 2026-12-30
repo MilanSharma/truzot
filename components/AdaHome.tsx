@@ -236,9 +236,9 @@ export default function AdaHome() {
             industry overlay-tracking data. Defense cost is a commonly reported range.
           </p>
           <div className="mx-auto max-w-4xl mt-8 rounded-xl border border-[#65a30d]/40 bg-[#141414] px-6 py-5 text-center">
-            <p className="text-sm text-[#a1a1aa] mb-2">What our own scanner sees across 400+ stores scanned to date:</p>
+            <p className="text-sm text-[#a1a1aa] mb-2">What our own scanner sees across 600+ stores scanned to date:</p>
             <p className="text-lg font-semibold text-[#fafafa]">
-              ~90 WCAG violations per store on average · 13,000+ critical-severity issues found · every one fixable at the theme level
+              ~85 WCAG violations per store on average · 52,000+ violation instances catalogued · 9,000+ rated critical · every one fixable at the theme level
             </p>
           </div>
         </section>
