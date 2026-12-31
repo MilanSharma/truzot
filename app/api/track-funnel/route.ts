@@ -19,6 +19,7 @@ const ALLOWED_EVENTS = new Set([
   "upload_checkout_failed",
   "ada_report_view",
   "ada_report_cta_click",
+  "ada_report_engagement",
 ]);
 
 // Small, fixed set of non-identifying counters/flags. Anything else a client
@@ -30,6 +31,7 @@ const ALLOWED_METADATA_KEYS = new Set([
   "plan",
   "fromFreePreview",
   "slug",
+  "kind",
 ]);
 
 export const POST = withContext(async (req: Request) => {
@@ -55,6 +57,14 @@ export const POST = withContext(async (req: Request) => {
       // Cap string length so a rejected-photo `reason` can't smuggle in a long
       // filename or arbitrary payload.
       metadata[k] = typeof v === "string" ? v.slice(0, 120) : v;
+    }
+
+    // Stamp the user agent on report-funnel events so stats can separate
+    // real browsers from email-security link scanners (SafeLinks, Proofpoint,
+    // Mimecast, Barracuda, GoogleImageProxy, curl, headless bots).
+    if (event.startsWith("ada_report")) {
+      const ua = req.headers.get("user-agent") ?? "";
+      metadata.ua = ua.slice(0, 200);
     }
 
     const { error } = await supabaseAdmin

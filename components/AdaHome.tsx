@@ -4,11 +4,8 @@ import AdaPreviewTabs from "@/components/AdaPreviewTabs";
 import AdaFaq from "@/components/AdaFaq";
 
 const CONTACT = "mailto:hello@truzot.com?subject=ADA%20Compliance%20Audit";
-const STRIPE = {
-  audit: "https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02",
-  protection: "https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03",
-  managed: "https://buy.stripe.com/4gM8wQ1jufUP33eeyjcQU04",
-};
+const WALKTHROUGH =
+  "mailto:hello@truzot.com?subject=ADA%20walkthrough%20request";
 const BUSINESS_CONTACT =
   process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ??
   "Truzot · S Jentilly Ln · Tempe, AZ 85281";
@@ -90,11 +87,9 @@ const PLANS = [
       "You or your developer can use the plan directly",
       "$497 credited toward Protection month 1 if you upgrade within 30 days",
       "Audit only — remediation is scoped as a fixed-price sprint",
-      "Founding customers: first 3 audits free for a logo + quote",
     ],
-    cta: "Book an audit",
-    href: STRIPE.audit,
-    external: true,
+    cta: "Request an audit",
+    href: WALKTHROUGH,
     highlight: false,
   },
   {
@@ -112,8 +107,7 @@ const PLANS = [
       "Cancel anytime",
     ],
     cta: "Start protection",
-    href: STRIPE.protection,
-    external: true,
+    href: WALKTHROUGH,
     highlight: true,
   },
   {
@@ -128,8 +122,7 @@ const PLANS = [
       "Priority support & compliance documentation for counsel",
     ],
     cta: "Talk to us",
-    href: STRIPE.managed,
-    external: true,
+    href: CONTACT,
     highlight: false,
   },
 ];
@@ -176,7 +169,7 @@ const FAQS = [
   },
   {
     q: "How long does remediation take, and what does the sprint cost?",
-    a: "A typical Shopify theme audit-to-publish cycle is 1-2 weeks. Most theme remediation sprints run $500–$1,500 one-time depending on theme complexity and custom apps — quoted upfront at a fixed price after your audit, with zero hourly billing. The $299/mo Protection plan then covers ongoing monitoring and new-violation fixes.",
+    a: "A typical Shopify theme audit-to-publish cycle is 1-2 weeks. Remediation sprints are quoted per store after the audit — typically $500–$5,000 one-time depending on violation count and theme complexity, always a fixed price upfront with zero hourly billing. The $299/mo Protection plan then covers ongoing monitoring and new-violation fixes.",
   },
   {
     q: "Do you work with WooCommerce too?",
@@ -313,15 +306,12 @@ export default function AdaHome() {
               and the audit trail that documents it all.
             </p>
             <AdaPreviewTabs />
-            <p className="text-center text-sm mt-8">
-              <a
-                className="text-[#a3e635] underline hover:text-[#d9f99d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded"
-                href="https://truzot.com/ada-report/parachutehome-com.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                See a real scan report (285 issues found on a live store) →
-              </a>
+            <p className="text-center text-sm mt-8 text-[#a1a1aa]">
+              Sample scan reports are available on request — email{" "}
+              <a className="text-[#a3e635] underline hover:text-[#d9f99d]" href={CONTACT}>
+                hello@truzot.com
+              </a>{" "}
+              and we&apos;ll send a real report (anonymized).
             </p>
           </div>
         </section>
@@ -354,6 +344,7 @@ export default function AdaHome() {
             <p className="text-center text-sm text-[#a1a1aa] mb-10 border border-[#27272a] rounded-lg py-3 px-4 max-w-3xl mx-auto bg-[#141414]">
               Typical path: <strong className="text-[#fafafa]">Free Scan → $497 Audit (credited 100% to Month 1) → Fixed Remediation Sprint → $299/mo Protection</strong>
             </p>
+            <p>Pricing shown for transparency — checkout happens only after a walkthrough call, never from a cold link.</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {PLANS.map((p) => (
                 <div
@@ -399,7 +390,7 @@ export default function AdaHome() {
               ))}
             </div>
             <p className="text-center text-sm text-[#a1a1aa] mt-8 max-w-3xl mx-auto">
-              WooCommerce and non-Shopify platforms quoted per engagement. Initial cleanup is a one-time sprint priced from your audit (typically $1,500–$5,000 depending on violation count for full-theme remediation; smaller targeted sprints run $500–$1,500); Protection then covers ongoing monitoring and new-violation fixes at $299/mo. Your live store is never touched without approval.
+              WooCommerce and non-Shopify platforms quoted per engagement. Remediation sprints are scoped per store after the audit — typical range $500–$5,000 one-time depending on violation count and theme complexity, always a fixed quote before work begins. Protection then covers ongoing monitoring and new-violation fixes at $299/mo. Your live store is never touched without approval.
             </p>
 
             {/* Trust strip */}
@@ -479,7 +470,7 @@ export default function AdaHome() {
           </div>
           <div className="mt-10 pt-6 border-t border-[#27272a] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#a1a1aa]">
             <p>{BUSINESS_CONTACT}</p>
-            <p>Tested to WCAG 2.2 AA · Engineering remediation, not legal advice</p>
+            <p>Engineering services — Truzot is not a law firm and this is not legal advice · Tested to WCAG 2.2 AA</p>
           </div>
         </div>
       </footer>
