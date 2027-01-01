@@ -52,6 +52,7 @@ export const GET = withContext(async (req: Request) => {
    "ada_report_view",
    "ada_report_engagement",
    "ada_report_cta_click",
+   "ada_walkthrough_request",
  ]);
 
  if (error) {
@@ -64,6 +65,8 @@ export const GET = withContext(async (req: Request) => {
  const engagedSessions = new Set<string>();
  const engagedSlugs = new Map<string, number>();
  const clicksBySlug = new Map<string, number>();
+ let walkthroughRequests = 0;
+ const requestsBySlug = new Map<string, number>();
  for (const row of data ?? []) {
  if (row.event === "ada_report_engagement" ||
      row.event === "ada_report_cta_click") {
@@ -72,6 +75,11 @@ export const GET = withContext(async (req: Request) => {
  const slug =
  (row.metadata as Record<string, unknown> | null)?.slug;
  const key = typeof slug === "string" ? slug : "unknown";
+ if (row.event === "ada_walkthrough_request") {
+ walkthroughRequests += 1;
+ requestsBySlug.set(key, (requestsBySlug.get(key) ?? 0) + 1);
+ continue;
+ }
  if (row.event === "ada_report_cta_click") {
  clicksBySlug.set(key, (clicksBySlug.get(key) ?? 0) + 1);
  }
@@ -120,6 +128,7 @@ export const GET = withContext(async (req: Request) => {
  ada_report_view_browser_unconfirmed: browserViews,
  ada_report_engagement: [...engagedSlugs.values()].reduce((a, b) => a + b, 0),
  ada_report_cta_click: [...clicksBySlug.values()].reduce((a, b) => a + b, 0),
+ ada_walkthrough_request: walkthroughRequests,
  },
  note:
  "view_engaged = same session scrolled 25% or stayed 10s or clicked a CTA. " +
@@ -128,6 +137,7 @@ export const GET = withContext(async (req: Request) => {
  topViewedSlugs: top(viewsBySlug),
  topHumanViewedSlugs: top(humanViewsBySlug),
  topClickedSlugs: top(clicksBySlug),
+ topRequestSlugs: top(requestsBySlug),
  uniqueSlugsViewed: viewsBySlug.size,
  uniqueSlugsClicked: clicksBySlug.size,
  });

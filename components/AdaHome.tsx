@@ -4,8 +4,7 @@ import AdaPreviewTabs from "@/components/AdaPreviewTabs";
 import AdaFaq from "@/components/AdaFaq";
 
 const CONTACT = "mailto:hello@truzot.com?subject=ADA%20Compliance%20Audit";
-const WALKTHROUGH =
-  "mailto:hello@truzot.com?subject=ADA%20walkthrough%20request";
+const WALKTHROUGH = "/ada-request?intent=audit";
 const BUSINESS_CONTACT =
   process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ??
   "Truzot · S Jentilly Ln · Tempe, AZ 85281";
@@ -412,8 +411,8 @@ export default function AdaHome() {
                 hello@truzot.com
               </a>{" "}
               or{" "}
-              <a className="text-[#a3e635] underline hover:text-[#d9f99d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href="mailto:hello@truzot.com?subject=ADA%20walkthrough%20request">
-                book a 15-min technical walkthrough
+              <a className="text-[#a3e635] underline hover:text-[#d9f99d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded" href="/ada-request?intent=walkthrough">
+                request a free video walkthrough of your store
               </a>
               .
             </p>

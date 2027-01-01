@@ -20,6 +20,7 @@ const ALLOWED_EVENTS = new Set([
   "ada_report_view",
   "ada_report_cta_click",
   "ada_report_engagement",
+  "ada_walkthrough_request",
 ]);
 
 // Small, fixed set of non-identifying counters/flags. Anything else a client
@@ -32,6 +33,7 @@ const ALLOWED_METADATA_KEYS = new Set([
   "fromFreePreview",
   "slug",
   "kind",
+  "intent",
 ]);
 
 export const POST = withContext(async (req: Request) => {
