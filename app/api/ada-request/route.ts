@@ -25,6 +25,10 @@ export const POST = withContext(async (req: Request) => {
  const name = String(body.name ?? "").trim().slice(0, 120);
  const email = String(body.email ?? "").trim().toLowerCase().slice(0, 200);
  const storeUrl = String(body.store_url ?? "").trim().slice(0, 300);
+ const company = String(body.company ?? "").trim().slice(0, 160);
+ const teamSize = String(body.team_size ?? "").trim().slice(0, 40);
+ const visitors = String(body.monthly_visitors ?? "").trim().slice(0, 40);
+ const timeline = String(body.timeline ?? "").trim().slice(0, 80);
  const slug = String(body.slug ?? "").trim().slice(0, 120);
  const intent = INTENTS.has(String(body.intent))
  ? String(body.intent)
@@ -50,9 +54,13 @@ export const POST = withContext(async (req: Request) => {
  const rows: [string, string][] = [
  ["Name", name],
  ["Email", email],
+ ["Company", company || "—"],
  ["Store URL", storeUrl || "—"],
  ["Report", reportLink ?? "—"],
  ["Intent", intent],
+ ["Team size", teamSize || "—"],
+ ["Monthly visitors", visitors || "—"],
+ ["Timeline", timeline || "—"],
  ];
 
  const esc = (s: string) =>
